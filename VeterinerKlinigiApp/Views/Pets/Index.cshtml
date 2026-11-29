@@ -1,0 +1,72 @@
+﻿@model IEnumerable<VeterinerKlinigiApp.Models.Pet>
+@{
+    ViewData["Title"] = "Evcil Hayvanlarım";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1">Evcil Hayvanlarım</h2>
+        <p class="text-muted mb-0">Kayıtlı dostlarınızı yönetebilir, aşı takvimlerini ve muayene geçmişlerini inceleyebilirsiniz.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Yeni Evcil Hayvan Ekle</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="card border-0 shadow-sm text-center p-5">
+        <h5 class="text-muted">Henüz kayıtlı evcil hayvanınız bulunmuyor.</h5>
+        <p class="small text-muted">Randevu oluşturmak ve aşı takibi yapmak için ilk dostunuzu ekleyin.</p>
+        <div>
+            <a asp-action="Create" class="btn btn-outline-primary">Evcil Hayvan Ekle</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var pet in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(pet.PhotoUrl))
+                    {
+                        <img src="@pet.PhotoUrl" class="card-img-top" alt="@pet.Name" style="height: 210px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="bg-light d-flex align-items-center justify-content-center text-muted" style="height: 210px;">
+                            <span>Fotoğraf Yok</span>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h5 class="card-title mb-1">@pet.Name</h5>
+                            <span class="badge bg-info text-dark">@pet.Species</span>
+                        </div>
+                        <p class="card-text small text-muted mb-2">
+                            <strong>Irk:</strong> @(string.IsNullOrWhiteSpace(pet.Breed) ? "Belirtilmedi" : pet.Breed)<br />
+                            <strong>Doğum Tarihi:</strong> @(pet.BirthDate?.ToString("dd.MM.yyyy") ?? "Belirtilmedi")<br />
+                            <strong>Kilo:</strong> @(pet.Weight.HasValue ? $"{pet.Weight} kg" : "Belirtilmedi")
+                        </p>
+                        <span class="badge bg-secondary">Aşı Kaydı: @pet.VaccineRecords.Count</span>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 d-flex justify-content-between pb-3">
+                        <a asp-action="Details" asp-route-id="@pet.Id" class="btn btn-sm btn-outline-primary">Detay & Aşılar</a>
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@pet.Id" class="btn btn-sm btn-outline-warning">Düzenle</a>
+                            <a asp-action="Delete" asp-route-id="@pet.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

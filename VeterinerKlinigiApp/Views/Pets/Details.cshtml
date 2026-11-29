@@ -1,0 +1,128 @@
+﻿@model VeterinerKlinigiApp.Models.Pet
+@{
+    ViewData["Title"] = $"{Model.Name} - Detaylar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@Model.Name</h2>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm">Bilgileri Düzenle</a>
+        <a asp-action="Index" class="btn btn-secondary btn-sm">Listeye Dön</a>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            @if (!string.IsNullOrEmpty(Model.PhotoUrl))
+            {
+                <img src="@Model.PhotoUrl" class="card-img-top" alt="@Model.Name" style="max-height: 260px; object-fit: cover;" />
+            }
+            <div class="card-body">
+                <h5 class="card-title">@Model.Name <span class="badge bg-info text-dark">@Model.Species</span></h5>
+                <ul class="list-group list-group-flush mt-3">
+                    <li class="list-group-item px-0"><strong>Irk:</strong> @(Model.Breed ?? "-")</li>
+                    <li class="list-group-item px-0"><strong>Doğum Tarihi:</strong> @(Model.BirthDate?.ToString("dd.MM.yyyy") ?? "-")</li>
+                    <li class="list-group-item px-0"><strong>Kilo:</strong> @(Model.Weight.HasValue ? $"{Model.Weight} kg" : "-")</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Aşı Kayıtları</h5>
+                <a asp-controller="Vaccines" asp-action="Create" asp-route-petId="@Model.Id" class="btn btn-sm btn-success">+ Aşı Kaydı Ekle</a>
+            </div>
+            <div class="card-body">
+                @if (!Model.VaccineRecords.Any())
+                {
+                    <p class="text-muted mb-0">Bu evcil hayvan için henüz aşı kaydı eklenmemiş.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Aşı Adı</th>
+                                    <th>Yapıldığı Tarih</th>
+                                    <th>Sonraki Doz Tarihi</th>
+                                    <th class="text-end">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var v in Model.VaccineRecords)
+                                {
+                                    <tr>
+                                        <td>@v.VaccineName</td>
+                                        <td>@v.AdministeredDate.ToString("dd.MM.yyyy")</td>
+                                        <td>
+                                            @if (v.NextDueDate.HasValue)
+                                            {
+                                                var isUpcoming = v.NextDueDate.Value.Date >= DateTime.Today;
+                                                <span class="badge @(isUpcoming ? "bg-warning text-dark" : "bg-secondary")">
+                                                    @v.NextDueDate.Value.ToString("dd.MM.yyyy")
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">-</span>
+                                            }
+                                        </td>
+                                        <td class="text-end">
+                                            <a asp-controller="Vaccines" asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-outline-warning me-1">Düzenle</a><form asp-controller="Vaccines" asp-action="Delete" asp-route-id="@v.Id" asp-route-petId="@Model.Id" method="post" class="d-inline" onsubmit="return confirm('Bu aşı kaydını silmek istediğinize emin misiniz?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">Muayene Geçmişi ve Hekim Notları</h5>
+            </div>
+            <div class="card-body">
+                @if (!Model.Appointments.Any())
+                {
+                    <p class="text-muted mb-0">Henüz randevu veya muayene kaydı bulunmuyor.</p>
+                }
+                else
+                {
+                    @foreach (var app in Model.Appointments.OrderByDescending(a => a.AppointmentDate))
+                    {
+                        <div class="border rounded p-3 mb-2">
+                            <div class="d-flex justify-content-between">
+                                <strong>@app.AppointmentDate.ToString("dd.MM.yyyy HH:mm") - @(app.ClinicService?.Name ?? "Hizmet")</strong>
+                                <span class="badge bg-primary">@app.Status</span>
+                            </div>
+                            <div class="small text-muted">Hekim: @(app.Veterinarian?.FullName ?? "-")</div>
+                            @if (!string.IsNullOrWhiteSpace(app.ExaminationNote))
+                            {
+                                <div class="mt-2 p-2 bg-light rounded">
+                                    <strong>Muayene Notu:</strong> @app.ExaminationNote
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

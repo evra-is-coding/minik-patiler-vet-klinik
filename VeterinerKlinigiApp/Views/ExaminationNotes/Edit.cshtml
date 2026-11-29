@@ -1,0 +1,43 @@
+﻿@model VeterinerKlinigiApp.Models.Appointment
+@{
+    ViewData["Title"] = "Muayene Notu Gir";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Muayene Notu - @(Model.Pet?.Name ?? "Hasta")</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-3 p-3 bg-light rounded small">
+                    <strong>Tarih:</strong> @Model.AppointmentDate.ToString("dd.MM.yyyy HH:mm") <br />
+                    <strong>Hizmet:</strong> @(Model.ClinicService?.Name ?? "-") <br />
+                    <strong>Hekim:</strong> @(Model.Veterinarian?.FullName ?? "-")
+                </div>
+
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label for="examinationNote" class="form-label">Muayene Notu *</label>
+                        <textarea name="examinationNote" id="examinationNote" rows="5" class="form-control" required maxlength="1000" placeholder="Teşhis, uygulanan tedavi ve önerileri yazınız...">@Model.ExaminationNote</textarea>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" name="markCompleted" value="true" id="markCompleted" checked />
+                        <label class="form-check-label" for="markCompleted">
+                            Randevu durumunu "Tamamlandı" olarak işaretle
+                        </label>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+                        <button type="submit" class="btn btn-success">Notu Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,7 +1,9 @@
-
+﻿
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigiApp.Data;
+using VeterinerKlinigiApp.Services;
+using VeterinerKlinigiApp.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +25,7 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 .AddRoles<IdentityRole>()
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
+builder.Services.AddScoped<IPetManagementService, PetManagementService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();

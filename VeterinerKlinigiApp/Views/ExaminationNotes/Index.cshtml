@@ -1,0 +1,53 @@
+﻿@model IEnumerable<VeterinerKlinigiApp.Models.Appointment>
+@{
+    ViewData["Title"] = "Muayene Notları";
+}
+
+<h2 class="mb-3">Randevular ve Muayene Notları</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Görüntülenecek randevu kaydı bulunmuyor.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Tarih / Saat</th>
+                    <th>Evcil Hayvan</th>
+                    <th>Hizmet</th>
+                    <th>Hekim</th>
+                    <th>Durum</th>
+                    <th>Muayene Notu</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.AppointmentDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@(item.Pet?.Name ?? "-") (@(item.Pet?.Species ?? "-"))</td>
+                        <td>@(item.ClinicService?.Name ?? "-")</td>
+                        <td>@(item.Veterinarian?.FullName ?? "-")</td>
+                        <td><span class="badge bg-secondary">@item.Status</span></td>
+                        <td>@(string.IsNullOrWhiteSpace(item.ExaminationNote) ? "Henüz girilmedi" : item.ExaminationNote)</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Not Gir / Düzenle</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
