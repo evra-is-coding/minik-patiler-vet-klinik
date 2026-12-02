@@ -1,0 +1,65 @@
+﻿@model IEnumerable<VeterinerKlinigiApp.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Randevularım";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Randevular</h2>
+    <a asp-action="Create" class="btn btn-primary">Yeni Randevu Oluştur</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Henüz görüntülenebilecek bir randevu kaydı bulunmuyor.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Evcil Hayvan</th>
+                    <th>Hizmet</th>
+                    <th>Veteriner Hekim</th>
+                    <th>Klinik</th>
+                    <th>Randevu Zamanı</th>
+                    <th>Durum</th>
+                    <th>Muayene Notu</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var badgeClass = item.Status switch
+                    {
+                        "Onaylandı" => "bg-success",
+                        "Reddedildi" => "bg-danger",
+                        "Tamamlandı" => "bg-primary",
+                        _ => "bg-warning text-dark"
+                    };
+
+                    <tr>
+                        <td>@(item.Pet?.Name ?? "-")</td>
+                        <td>@(item.ClinicService?.Name ?? "-")</td>
+                        <td>@(item.Veterinarian?.FullName ?? "-")</td>
+                        <td>@(item.Veterinarian?.Clinic?.Name ?? "-")</td>
+                        <td>@item.AppointmentDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td><span class="badge @badgeClass">@item.Status</span></td>
+                        <td>@(string.IsNullOrWhiteSpace(item.ExaminationNote) ? "-" : item.ExaminationNote)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}  

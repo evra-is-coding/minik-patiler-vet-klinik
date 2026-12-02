@@ -1,0 +1,173 @@
+﻿@model VeterinerKlinigiApp.Models.Appointment
+
+@{
+    ViewData["Title"] = "Yeni Randevu Oluştur";
+}
+
+<h2 class="mb-3">Yeni Randevu Oluştur</h2>
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Create" method="post" id="appointmentForm">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="PetId" class="form-label">Evcil Hayvan</label>
+                <select asp-for="PetId" asp-items="ViewBag.PetId" class="form-select" id="PetId">
+                    <option value="">-- Evcil Hayvan Seçiniz --</option>
+                </select>
+                <span asp-validation-for="PetId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ClinicServiceId" class="form-label">Hizmet</label>
+                <select asp-for="ClinicServiceId" asp-items="ViewBag.ClinicServiceId" class="form-select" id="ClinicServiceId">
+                    <option value="">-- Hizmet Seçiniz --</option>
+                </select>
+                <span asp-validation-for="ClinicServiceId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="VeterinarianId" class="form-label">Uygun Veteriner Hekim</label>
+                <select asp-for="VeterinarianId" asp-items="ViewBag.VeterinarianId" class="form-select" id="VeterinarianId">
+                    <option value="">-- Hekim Seçiniz --</option>
+                </select>
+                <span asp-validation-for="VeterinarianId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AppointmentDate" class="form-label">Randevu Tarih ve Saati</label>
+                <input asp-for="AppointmentDate"
+                       type="datetime-local"
+                       asp-format="{0:yyyy-MM-ddTHH:mm}"
+                       class="form-control"
+                       id="AppointmentDate" />
+                <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">Randevu Oluştur</button>
+            <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+        </form>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card bg-light">
+            <div class="card-header fw-bold">Hekim Müsaitlik & Dolu Saat Bilgisi</div>
+            <div class="card-body" id="slotInfoBox">
+                <p class="text-muted mb-0">
+                    Hizmet, veteriner hekim ve tarih seçtiğinizde hekimin çalışma saatleri ve mevcut randevuları burada listelenir.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        $(function () {
+            const initialVetId = $("#VeterinarianId").val();
+
+            function loadVeterinarians(selectedVetId) {
+                const serviceId = $("#ClinicServiceId").val();
+                const vetSelect = $("#VeterinarianId");
+
+                vetSelect.empty().append('<option value="">-- Hekim Seçiniz --</option>');
+
+                if (!serviceId) {
+                    renderSlotInfo(null);
+                    return;
+                }
+
+                $.getJSON("@Url.Action("GetAvailableVeterinarians", "Appointments")", { serviceId: serviceId })
+                    .done(function (data) {
+                        if (!data || data.length === 0) {
+                            vetSelect.append('<option value="" disabled>Bu hizmeti verebilen hekim bulunamadı</option>');
+                        } else {
+                            $.each(data, function (_, vet) {
+                                const option = $("<option></option>")
+                                    .val(vet.id)
+                                    .text(vet.name + (vet.specialty ? " - " + vet.specialty : ""));
+                                if (selectedVetId && String(vet.id) === String(selectedVetId)) {
+                                    option.prop("selected", true);
+                                }
+                                vetSelect.append(option);
+                            });
+                        }
+                        loadTimeSlots();
+                    });
+            }
+
+            function loadTimeSlots() {
+                const vetId = $("#VeterinarianId").val();
+                const serviceId = $("#ClinicServiceId").val();
+                const dateVal = $("#AppointmentDate").val();
+
+                if (!vetId || !serviceId || !dateVal) {
+                    renderSlotInfo(null);
+                    return;
+                }
+
+                const dateOnly = dateVal.split("T")[0];
+
+                $.getJSON("@Url.Action("GetAvailableTimeSlots", "Appointments")", {
+                    veterinarianId: vetId,
+                    serviceId: serviceId,
+                    date: dateOnly
+                }).done(function (res) {
+                    renderSlotInfo(res);
+                });
+            }
+
+            function renderSlotInfo(res) {
+                const box = $("#slotInfoBox");
+                if (!res) {
+                    box.html('<p class="text-muted mb-0">Hizmet, veteriner hekim ve tarih seçtiğinizde hekimin çalışma saatleri ve mevcut randevuları burada listelenir.</p>');
+                    return;
+                }
+
+                let html = `<p class="small mb-2"><strong>Seçilen Hizmet Süresi:</strong> ${res.durationMinutes} dakika</p>`;
+
+                html += '<div class="mb-2"><strong class="small d-block">Tanımlı Müsaitlik Aralıkları:</strong>';
+                if (res.availabilities && res.availabilities.length > 0) {
+                    html += '<ul class="list-group list-group-flush small">';
+                    res.availabilities.forEach(a => {
+                        html += `<li class="list-group-item bg-transparent px-0 py-1 text-success">${a.display}</li>`;
+                    });
+                    html += '</ul>';
+                } else {
+                    html += '<span class="small text-danger">Bu tarih için tanımlı müsaitlik kaydı yok.</span>';
+                }
+                html += '</div>';
+
+                html += '<div><strong class="small d-block">Dolu Randevu Saatleri:</strong>';
+                if (res.bookedSlots && res.bookedSlots.length > 0) {
+                    html += '<ul class="list-group list-group-flush small">';
+                    res.bookedSlots.forEach(b => {
+                        html += `<li class="list-group-item bg-transparent px-0 py-1 text-danger">${b.start} - ${b.end} (${b.status})</li>`;
+                    });
+                    html += '</ul>';
+                } else {
+                    html += '<span class="small text-muted">Bu gün için dolu randevu görünmüyor.</span>';
+                }
+                html += '</div>';
+
+                box.html(html);
+            }
+
+            $("#ClinicServiceId").on("change", function () {
+                loadVeterinarians(null);
+            });
+
+            $("#VeterinarianId, #AppointmentDate").on("change", function () {
+                loadTimeSlots();
+            });
+
+            if ($("#ClinicServiceId").val()) {
+                loadVeterinarians(initialVetId);
+            }
+        });
+    </script>
+}  

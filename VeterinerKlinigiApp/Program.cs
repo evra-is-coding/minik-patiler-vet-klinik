@@ -26,6 +26,7 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddScoped<IPetManagementService, PetManagementService>();
+builder.Services.AddScoped<IAppointmentManagementService, AppointmentManagementService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();

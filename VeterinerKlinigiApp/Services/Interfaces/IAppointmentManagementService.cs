@@ -12,4 +12,4 @@ public interface IAppointmentManagementService
     Task<(bool Success, string Message)> CreateAppointmentAsync(Appointment appointment);
     Task UpdateStatusAsync(int appointmentId, string newStatus);
     Task AddExaminationNoteAsync(int appointmentId, string note);
-}  
+}   
