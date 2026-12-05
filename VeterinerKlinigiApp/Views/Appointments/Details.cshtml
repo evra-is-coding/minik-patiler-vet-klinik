@@ -1,0 +1,61 @@
+﻿@model VeterinerKlinigiApp.Models.Appointment
+
+@{
+    ViewData["Title"] = "Randevu Detayı";
+    var canApproveOrReject = User.IsInRole("Admin") || User.IsInRole("Veteriner");
+    var badgeClass = Model.Status switch
+    {
+        "Onaylandı" => "bg-success",
+        "Reddedildi" => "bg-danger",
+        "Tamamlandı" => "bg-primary",
+        _ => "bg-warning text-dark"
+    };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Randevu Detayı #@Model.Id</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">Listeye Dön</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Evcil Hayvan</dt>
+            <dd class="col-sm-9">@(Model.Pet?.Name ?? "-") (@(Model.Pet?.Species ?? "-"))</dd>
+
+            <dt class="col-sm-3">Hizmet</dt>
+            <dd class="col-sm-9">@(Model.ClinicService?.Name ?? "-")</dd>
+
+            <dt class="col-sm-3">Klinik</dt>
+            <dd class="col-sm-9">@(Model.Veterinarian?.Clinic?.Name ?? "-")</dd>
+
+            <dt class="col-sm-3">Veteriner Hekim</dt>
+            <dd class="col-sm-9">@(Model.Veterinarian?.FullName ?? "-")</dd>
+
+            <dt class="col-sm-3">Randevu Zamanı</dt>
+            <dd class="col-sm-9">@Model.AppointmentDate.ToString("dd.MM.yyyy HH:mm")</dd>
+
+            <dt class="col-sm-3">Durum</dt>
+            <dd class="col-sm-9"><span class="badge @badgeClass">@Model.Status</span></dd>
+
+            <dt class="col-sm-3">Muayene Notu</dt>
+            <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.ExaminationNote) ? "Henüz girilmemiş." : Model.ExaminationNote)</dd>
+        </dl>
+    </div>
+
+    @if (canApproveOrReject && Model.Status == "Bekliyor")
+    {
+        <div class="card-footer d-flex gap-2">
+            <form asp-action="Approve" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-success">Randevuyu Onayla</button>
+            </form>
+
+            <form asp-action="Reject" asp-route-id="@Model.Id" method="post"
+                  onsubmit="return confirm('Bu randevuyu reddetmek istediğinize emin misiniz?');">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger">Randevuyu Reddet</button>
+            </form>
+        </div>
+    }
+</div>

@@ -29,18 +29,132 @@ public class AppointmentsController : Controller
     // GET: Appointments
     public async Task<IActionResult> Index()
     {
-        if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+        var userId = GetCurrentUserId();
+
+        if (User.IsInRole("Admin"))
         {
             var allAppointments = await _appointmentService.GetAllAppointmentsAsync();
             return View(allAppointments);
         }
 
-        var userId = GetCurrentUserId();
+        if (User.IsInRole("Veteriner"))
+        {
+            var veterinarian = await _context.Veterinarians
+                .FirstOrDefaultAsync(v => v.UserId == userId);
+
+            if (veterinarian == null)
+            {
+                return View(new List<Appointment>());
+            }
+
+            var vetAppointments = await _appointmentService.GetAppointmentsByVeterinarianIdAsync(veterinarian.Id);
+            return View(vetAppointments);
+        }
+
         var myAppointments = await _appointmentService.GetAppointmentsByOwnerIdAsync(userId);
         return View(myAppointments);
     }
 
+    // GET: Appointments/Details/5 (IDOR / Yetki Güvenliği Korumalı)
+    public async Task<IActionResult> Details(int? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var appointment = await _appointmentService.GetAppointmentByIdAsync(id.Value);
+        if (appointment == null)
+        {
+            return NotFound();
+        }
+
+        var userId = GetCurrentUserId();
+        var isAdmin = User.IsInRole("Admin");
+        var isOwner = appointment.Pet != null && appointment.Pet.OwnerId == userId;
+        var isAssignedVet = User.IsInRole("Veteriner") &&
+                            appointment.Veterinarian != null &&
+                            appointment.Veterinarian.UserId == userId;
+
+        if (!isAdmin && !isOwner && !isAssignedVet)
+        {
+            return Forbid();
+        }
+
+        return View(appointment);
+    }
+
+    // POST: Appointments/Approve/5
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Veteriner")]
+    public async Task<IActionResult> Approve(int id)
+    {
+        var appointment = await _appointmentService.GetAppointmentByIdAsync(id);
+        if (appointment == null)
+        {
+            return NotFound();
+        }
+
+        if (!CanManageAppointment(appointment))
+        {
+            return Forbid();
+        }
+
+        if (appointment.Status != "Bekliyor")
+        {
+            TempData["ErrorMessage"] = "Yalnızca 'Bekliyor' durumundaki randevular onaylanabilir.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        await _appointmentService.UpdateStatusAsync(id, "Onaylandı");
+        TempData["SuccessMessage"] = "Randevu onaylandı.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    // POST: Appointments/Reject/5
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Veteriner")]
+    public async Task<IActionResult> Reject(int id)
+    {
+        var appointment = await _appointmentService.GetAppointmentByIdAsync(id);
+        if (appointment == null)
+        {
+            return NotFound();
+        }
+
+        if (!CanManageAppointment(appointment))
+        {
+            return Forbid();
+        }
+
+        if (appointment.Status == "Tamamlandı")
+        {
+            TempData["ErrorMessage"] = "Tamamlanmış bir randevu reddedilemez.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        await _appointmentService.UpdateStatusAsync(id, "Reddedildi");
+        TempData["SuccessMessage"] = "Randevu reddedildi.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    private bool CanManageAppointment(Appointment appointment)
+    {
+        if (User.IsInRole("Admin"))
+        {
+            return true;
+        }
+
+        var userId = GetCurrentUserId();
+        return User.IsInRole("Veteriner") &&
+               appointment.Veterinarian != null &&
+               appointment.Veterinarian.UserId == userId;
+    }
+
     // GET: Appointments/Create
+    [Authorize(Roles = "Üye,Admin")]
     public async Task<IActionResult> Create()
     {
         var userId = GetCurrentUserId();
@@ -59,6 +173,7 @@ public class AppointmentsController : Controller
     // POST: Appointments/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Üye,Admin")]
     public async Task<IActionResult> Create(Appointment appointment)
     {
         var userId = GetCurrentUserId();
