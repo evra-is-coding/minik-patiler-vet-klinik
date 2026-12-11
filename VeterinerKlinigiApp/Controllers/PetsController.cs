@@ -55,7 +55,7 @@ public class PetsController : Controller
             var uploadedUrl = await SavePhotoAsync(photoFile);
             if (uploadedUrl == null)
             {
-                ModelState.AddModelError("photoFile", "Yalnızca .jpg, .jpeg, .png veya .webp formatında en fazla 5 MB fotoğraf yükleyebilirsiniz.");
+                ModelState.AddModelError("photoFile", "Yalnızca .jpg, .jpeg, .png veya .webp formatında fotoğraf yükleyebilirsiniz.");
                 return View(pet);
             }
             pet.PhotoUrl = uploadedUrl;
@@ -97,7 +97,7 @@ public class PetsController : Controller
             var uploadedUrl = await SavePhotoAsync(photoFile);
             if (uploadedUrl == null)
             {
-                ModelState.AddModelError("photoFile", "Yalnızca .jpg, .jpeg, .png veya .webp formatında en fazla 5 MB fotoğraf yükleyebilirsiniz.");
+                ModelState.AddModelError("photoFile", "Yalnızca .jpg, .jpeg, .png veya .webp formatında fotoğraf yükleyebilirsiniz.");
                 pet.PhotoUrl = existingPet.PhotoUrl;
                 return View(pet);
             }
@@ -141,7 +141,7 @@ public class PetsController : Controller
     {
         var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
         var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-        if (!allowedExtensions.Contains(ext) || file.Length > 5 * 1024 * 1024)
+        if (!allowedExtensions.Contains(ext))
             return null;
 
         var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads", "pets");
