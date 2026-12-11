@@ -9,12 +9,12 @@
 <div class="card mb-3">
     <div class="card-body">
         <dl class="row mb-0">
-            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FullName)</dt>
+            <dt class="col-sm-3">Ad Soyad</dt>
             <dd class="col-sm-9">@Model.FullName</dd>
 
-            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Specialty)</dt>
-            <dd class="col-sm-9">@Model.Specialty</dd>
-
+            <dt class="col-sm-3">Uzmanlık Alanı</dt>   
+            <dd class="col-sm-9">@Model.Specialty</dd> 
+ 
             <dt class="col-sm-3">Klinik</dt>
             <dd class="col-sm-9">@(Model.Clinic?.Name ?? "-")</dd>
         </dl>
