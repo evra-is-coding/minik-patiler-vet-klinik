@@ -16,10 +16,11 @@ public static class DbSeeder
             {
                 await roleManager.CreateAsync(new IdentityRole(role));
             }
-        }
+        } 
 
         // 1. Zorunlu Admin Hesabı
         await CreateUserWithRoleAsync(userManager, "b241200072@sakarya.edu.tr", "sau", "Admin");
+        await CreateUserWithRoleAsync(userManager,"b231200576@sakarya.edu.tr","sau","Admin"); 
 
         // 2. Test için Örnek Veteriner Hesabı
         await CreateUserWithRoleAsync(userManager, "veteriner@minikpatiler.com", "sau", "Veteriner");
