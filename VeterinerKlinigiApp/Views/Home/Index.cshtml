@@ -1,8 +1,152 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+	ViewData["Title"] = "Ana Sayfa";
+	var isAuthenticated = User.Identity != null && User.Identity.IsAuthenticated;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- ORTAK HERO (KARŞILAMA) ALANI: Hem giriş yapmış hem yapmamış kullanıcıda görünür -->
+<section class="hero-banner p-4 p-md-5 mb-4 shadow-sm">
+	<div class="row align-items-center g-4">
+		<div class="col-lg-8">
+			<span class="badge mb-2 px-3 py-2" style="background-color: #FFC107; color: #144173; font-weight: 700;">
+				<i class="bi bi-heart-pulse-fill me-1"></i> Güvenilir Veteriner Bakımı &amp; Dijital Takip
+			</span>
+			<h1 class="display-5 fw-bold text-white mb-3">
+				Minik Patiler Veteriner Kliniği
+			</h1>
+			<p class="lead text-white-50 mb-4">
+				Sevimli dostlarınızın muayene geçmişini, aşı takvimini ve uzman veteriner hekim randevularını tek bir çatı altında güvenle yönetin.
+			</p>
+			<div class="d-flex flex-wrap gap-2">
+				<a asp-controller="ClinicServices" asp-action="Index" class="btn btn-altin btn-lg px-4">
+					<i class="bi bi-clipboard2-pulse me-1"></i> Hizmetlerimizi İncele
+				</a>
+				<a asp-controller="Veterinarians" asp-action="Index" class="btn btn-outline-light btn-lg px-4">
+					<i class="bi bi-person-badge me-1"></i> Veteriner Hekimler
+				</a>
+				<a asp-controller="Clinics" asp-action="Index" class="btn btn-outline-light btn-lg px-4">
+					<i class="bi bi-hospital me-1"></i> Kliniklerimiz
+				</a>
+			</div>
+		</div>
+		<div class="col-lg-4 text-center">
+			<div class="logo-badge-box">
+				<img src="~/images/minikpatiler-logo.png" alt="Minik Patiler Veteriner Kliniği Logosu" class="img-fluid" style="max-height: 190px;" />
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- SADECE GİRİŞ YAPMAMIŞ (UNLOG) KULLANICILARA ÖZEL ALAN -->
+@if (!isAuthenticated)
+{
+	<section class="mb-5">
+		<div class="text-center mb-4">
+			<h2 class="fw-bold mb-2">Minik Patiler'e Hoş Geldiniz!</h2>
+			<p class="text-muted mb-0">
+				Sistemimizi kullanarak dostunuz için saniyeler içinde randevu oluşturmak çok kolay:
+			</p>
+		</div>
+
+		<!-- 3 Adımlı Yatay Akış -->
+		<div class="row g-4 mb-4">
+			<div class="col-md-4">
+				<div class="step-card h-100 p-4 text-center">
+					<div class="step-number-badge mb-3">1</div>
+					<h5 class="fw-bold" style="color: #1E4E79;">
+						<i class="bi bi-person-plus-fill me-1 text-warning"></i> Ücretsiz Üye Ol
+					</h5>
+					<p class="text-muted small mb-0">
+						Kısa sürede hayvan sahibi hesabınızı oluşturun ve kişisel hasta takip panelinize erişin.
+					</p>
+				</div>
+			</div>
+
+			<div class="col-md-4">
+				<div class="step-card h-100 p-4 text-center">
+					<div class="step-number-badge mb-3">2</div>
+					<h5 class="fw-bold" style="color: #1E4E79;">
+						<i class="bi bi-suit-heart-fill me-1 text-warning"></i> Evcil Hayvanını Kaydet
+					</h5>
+					<p class="text-muted small mb-0">
+						Dostunuzun tür, ırk, doğum tarihi, kilo ve fotoğraf bilgilerini ekleyerek dijital sağlık kartını açın.
+					</p>
+				</div>
+			</div>
+
+			<div class="col-md-4">
+				<div class="step-card h-100 p-4 text-center">
+					<div class="step-number-badge mb-3">3</div>
+					<h5 class="fw-bold" style="color: #1E4E79;">
+						<i class="bi bi-calendar2-check-fill me-1 text-warning"></i> Hekim &amp; Saat Seçip Randevu Al
+					</h5>
+					<p class="text-muted small mb-0">
+						İhtiyacınız olan hizmeti ve uygun hekim saatini seçin; randevu ve aşı takviminizi kolayca takip edin.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Akışın Hemen Altındaki Kayıt Çağrısı -->
+		<div class="cta-register-box p-4 text-center shadow-sm">
+			<h4 class="fw-bold mb-2">Başlamak için hesabınızı oluşturun</h4>
+			<p class="text-muted mb-3">
+				Henüz kayıt olmadıysanız hemen ücretsiz üye olabilir, mevcut hesabınız varsa giriş yapabilirsiniz.
+			</p>
+			<div class="d-flex justify-content-center flex-wrap gap-3">
+				<a asp-area="Identity" asp-page="/Account/Register" class="btn btn-altin btn-lg px-4">
+					<i class="bi bi-person-check-fill me-1"></i> Hemen Kayıt Ol
+				</a>
+				<a asp-area="Identity" asp-page="/Account/Login" class="btn btn-safir btn-lg px-4">
+					<i class="bi bi-box-arrow-in-right me-1"></i> Giriş Yap
+				</a>
+			</div>
+		</div>
+	</section>
+}
+
+<!-- ORTAK ÖZELLİK KARTLARI: Hem login hem unlog kullanıcıda sade şekilde görünür -->
+<section class="mb-3">
+	<div class="row g-4">
+		<div class="col-md-4">
+			<div class="card h-100 p-4">
+				<div class="d-flex align-items-center gap-3 mb-3">
+					<span class="rounded-3 p-3" style="background-color: #F2F6FC; color: #1E4E79;">
+						<i class="bi bi-shield-check fs-3"></i>
+					</span>
+					<h5 class="fw-bold mb-0">Aşı &amp; Muayene Takibi</h5>
+				</div>
+				<p class="text-muted small mb-0">
+					Tamamlanan muayene notlarını ve yaklaşan aşı tarihlerini evcil hayvanınızın profilinden düzenli olarak görüntüleyin.
+				</p>
+			</div>
+		</div>
+
+		<div class="col-md-4">
+			<div class="card h-100 p-4">
+				<div class="d-flex align-items-center gap-3 mb-3">
+					<span class="rounded-3 p-3" style="background-color: #F2F6FC; color: #1E4E79;">
+						<i class="bi bi-clock-history fs-3"></i>
+					</span>
+					<h5 class="fw-bold mb-0">Çakışmasız Randevu Planlama</h5>
+				</div>
+				<p class="text-muted small mb-0">
+					Hizmet süresini ve hekim çalışma saatlerini otomatik hesaplayan sistem ile beklemeden randevunuzu oluşturun.
+				</p>
+			</div>
+		</div>
+
+		<div class="col-md-4">
+			<div class="card h-100 p-4">
+				<div class="d-flex align-items-center gap-3 mb-3">
+					<span class="rounded-3 p-3" style="background-color: #F2F6FC; color: #1E4E79;">
+						<i class="bi bi-robot fs-3"></i>
+					</span>
+					<h5 class="fw-bold mb-0">Akıllı Klinik Asistanı</h5>
+				</div>
+				<p class="text-muted small mb-0">
+					Sağ alt köşedeki asistan aracılığıyla uygun hekim saatlerini sorgulayabilir, aşı takviminizi kontrol edebilirsiniz.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>

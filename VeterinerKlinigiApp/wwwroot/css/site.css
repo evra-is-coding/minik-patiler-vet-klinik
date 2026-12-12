@@ -1,31 +1,243 @@
+:root {
+    --safir-ana: #1E4E79;
+    --safir-koyu: #144173;
+    --altin-ana: #FFC107;
+    --altin-koyu: #e0a800;
+    --zemin-acik: #F2F6FC;
+    --metin-koyu: #1a2b3c;
+}
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    background-color: var(--zemin-acik);
+    color: var(--metin-koyu);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+main {
+    flex: 1;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* Baþlýklar */
+h1, h2, h3, h4, .text-safir {
+    color: var(--safir-ana);
 }
+
+/* Üst Menü (Navbar - Safir Tema) */
+.navbar-safir {
+    background-color: var(--safir-ana) !important;
+    border-bottom: 3px solid var(--altin-ana) !important;
+}
+
+    .navbar-safir .navbar-brand {
+        color: #ffffff !important;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+    }
+
+    .navbar-safir .nav-link,
+    .navbar-safir .btn-link,
+    .navbar-safir .navbar-text {
+        color: rgba(255, 255, 255, 0.9) !important;
+        font-weight: 500;
+        border-radius: 6px;
+        padding: 0.45rem 0.75rem;
+        transition: all 0.2s ease;
+    }
+
+        .navbar-safir .nav-link:hover,
+        .navbar-safir .btn-link:hover {
+            color: var(--altin-ana) !important;
+            background-color: var(--safir-koyu);
+        }
+
+        .navbar-safir .nav-link.active {
+            color: var(--safir-koyu) !important;
+            background-color: var(--altin-ana) !important;
+            font-weight: 700 !important;
+        }
+
+    .navbar-safir .navbar-toggler {
+        border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .navbar-safir .navbar-toggler-icon {
+        filter: invert(1);
+    }
+
+/* Birincil Butonlar (Safir Mavi) */
+.btn-primary,
+.btn-safir {
+    background-color: var(--safir-ana);
+    border-color: var(--safir-ana);
+    color: #ffffff;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus,
+    .btn-safir:hover,
+    .btn-safir:focus {
+        background-color: var(--safir-koyu);
+        border-color: var(--safir-koyu);
+        color: #ffffff;
+    }
+
+.btn-outline-primary,
+.btn-outline-safir {
+    color: var(--safir-ana);
+    border-color: var(--safir-ana);
+    font-weight: 500;
+}
+
+    .btn-outline-primary:hover,
+    .btn-outline-safir:hover {
+        background-color: var(--safir-ana);
+        border-color: var(--safir-ana);
+        color: #ffffff;
+    }
+
+/* Vurgu Butonu (Altýn Sarýsý) */
+.btn-altin {
+    background-color: var(--altin-ana);
+    border-color: var(--altin-ana);
+    color: var(--safir-koyu);
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+    .btn-altin:hover {
+        background-color: var(--altin-koyu);
+        border-color: var(--altin-koyu);
+        color: #0d2b4d;
+        transform: translateY(-1px);
+    }
+
+/* Odaklanma Çerçeveleri */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--safir-ana);
+    box-shadow: 0 0 0 0.2rem rgba(30, 78, 121, 0.25);
+}
+
+/* Alt Sayfalardaki Kartlar ve Tablolar Ýçin Ortak Tema */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(30, 78, 121, 0.08);
+    background-color: #ffffff;
+}
+
+.card-header {
+    background-color: var(--safir-ana);
+    color: #ffffff;
+    border-bottom: 2px solid var(--altin-ana);
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+    font-weight: 600;
+}
+
+.table {
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(30, 78, 121, 0.06);
+}
+
+    .table thead th {
+        background-color: var(--safir-ana);
+        color: #ffffff;
+        border-bottom: 2px solid var(--altin-ana);
+        font-weight: 600;
+    }
+
+.table-hover tbody tr:hover {
+    background-color: rgba(242, 246, 252, 0.9);
+}
+
+/* Ana Sayfa Özel Bileþenleri */
+.hero-banner {
+    background: linear-gradient(135deg, var(--safir-ana) 0%, var(--safir-koyu) 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    border-bottom: 4px solid var(--altin-ana);
+}
+
+.logo-badge-box {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 14px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(20, 65, 115, 0.14);
+    border: 2px solid rgba(255, 193, 7, 0.6);
+}
+
+.step-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    border-top: 4px solid var(--safir-ana);
+    box-shadow: 0 4px 15px rgba(30, 78, 121, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .step-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 22px rgba(30, 78, 121, 0.14);
+    }
+
+.step-number-badge {
+    width: 46px;
+    height: 46px;
+    background-color: var(--altin-ana);
+    color: var(--safir-koyu);
+    font-weight: 800;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(255, 193, 7, 0.45);
+}
+
+.cta-register-box {
+    background-color: #ffffff;
+    border: 2px dashed var(--safir-ana);
+    border-radius: 14px;
+}
+
+/* Alt Bilgi (Footer) */
+.footer-safir {
+    background-color: var(--safir-koyu);
+    color: rgba(255, 255, 255, 0.85);
+    border-top: 3px solid var(--altin-ana);
+}
+
+    .footer-safir a {
+        color: var(--altin-ana);
+        text-decoration: none;
+    }
+
+        .footer-safir a:hover {
+            text-decoration: underline;
+        }

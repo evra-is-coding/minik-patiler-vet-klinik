@@ -1,147 +1,159 @@
 ﻿@{
-    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
-    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
-    var isAuthenticated = User.Identity != null && User.Identity.IsAuthenticated;
-    var isAdmin = User.IsInRole("Admin");
-    var isVeteriner = User.IsInRole("Veteriner");
-    var isUye = User.IsInRole("Üye");
+	var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+	var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+	var isAuthenticated = User.Identity != null && User.Identity.IsAuthenticated;
+	var isAdmin = User.IsInRole("Admin");
+	var isVeteriner = User.IsInRole("Veteriner");
+	var isUye = User.IsInRole("Üye");
 }
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - VeterinerKlinigiApp</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/VeterinerKlinigiApp.styles.css" asp-append-version="true" />
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>@ViewData["Title"] - Minik Patiler Veteriner Kliniği</title>
+
+	<link rel="icon" type="image/png" href="~/images/minikpatiler-favicon.png" />
+
+	<script type="importmap"></script>
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/VeterinerKlinigiApp.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand fw-semibold" asp-area="" asp-controller="Home" asp-action="Index">Minik Patiler</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
-                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Menüyü Aç/Kapat">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="mainNavbar">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark @(currentController == "Home" && currentAction == "Index" ? "active fw-semibold" : "")"
-                               asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
-                        </li>
+	<header>
+		<nav class="navbar navbar-expand-lg navbar-safir box-shadow mb-4 py-2">
+			<div class="container-fluid px-lg-4">
+				<a class="navbar-brand d-flex align-items-center gap-2" asp-area="" asp-controller="Home" asp-action="Index">
+					<span class="bg-white rounded-circle d-inline-flex align-items-center justify-content-center p-1" style="width: 36px; height: 36px;">
+						<img src="~/images/minikpatiler-favicon.png" alt="Minik Patiler" style="max-height: 26px; max-width: 26px;" />
+					</span>
+					<span>Minik Patiler</span>
+				</a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+						aria-controls="mainNavbar" aria-expanded="false" aria-label="Menüyü Aç/Kapat">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="mainNavbar">
+					<ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+						<li class="nav-item">
+							<a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")"
+							   asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+						</li>
 
-                        @if (!isAuthenticated)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Veterinarians" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Veterinarians" asp-action="Index">Veteriner Hekimler</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Clinics" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Clinics" asp-action="Index">Klinikler</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "ClinicServices" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="ClinicServices" asp-action="Index">Hizmetler</a>
-                            </li>
-                        }
-                        else if (isAdmin)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Appointments" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Appointments" asp-action="Index">Randevular</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Veterinarians" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Veterinarians" asp-action="Index">Veteriner Hekimler</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "VeterinarianAvailabilities" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="VeterinarianAvailabilities" asp-action="Index">Çalışma Saatleri</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Clinics" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Clinics" asp-action="Index">Klinikler</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "ClinicServices" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="ClinicServices" asp-action="Index">Hizmetler</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "ExaminationNotes" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="ExaminationNotes" asp-action="Index">Muayene Notları</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Pets" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Pets" asp-action="Index">Evcil Hayvanlarım</a>
-                            </li>
-                        }
-                        else if (isVeteriner)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Appointments" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Appointments" asp-action="Index">Randevular</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "VeterinarianAvailabilities" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="VeterinarianAvailabilities" asp-action="Index">Çalışma Saatleri</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "ExaminationNotes" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="ExaminationNotes" asp-action="Index">Muayene Notları</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Veterinarians" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Veterinarians" asp-action="Index">Veteriner Hekimler</a>
-                            </li>
-                        }
-                        else if (isUye)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Pets" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Pets" asp-action="Index">Evcil Hayvanlarım</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Appointments" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Appointments" asp-action="Index">Randevular</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Veterinarians" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Veterinarians" asp-action="Index">Veteriner Hekimler</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "Clinics" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="Clinics" asp-action="Index">Klinikler</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark @(currentController == "ClinicServices" ? "active fw-semibold" : "")"
-                                   asp-area="" asp-controller="ClinicServices" asp-action="Index">Hizmetler</a>
-                            </li>
-                        }
-                    </ul>
-                    <partial name="_LoginPartial" />
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+						@if (!isAuthenticated)
+						{
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Veterinarians" ? "active" : "")"
+								   asp-area="" asp-controller="Veterinarians" asp-action="Index">Veteriner Hekimler</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Clinics" ? "active" : "")"
+								   asp-area="" asp-controller="Clinics" asp-action="Index">Klinikler</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "ClinicServices" ? "active" : "")"
+								   asp-area="" asp-controller="ClinicServices" asp-action="Index">Hizmetler</a>
+							</li>
+						}
+						else if (isAdmin)
+						{
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Appointments" ? "active" : "")"
+								   asp-area="" asp-controller="Appointments" asp-action="Index">Randevular</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Veterinarians" ? "active" : "")"
+								   asp-area="" asp-controller="Veterinarians" asp-action="Index">Veteriner Hekimler</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "VeterinarianAvailabilities" ? "active" : "")"
+								   asp-area="" asp-controller="VeterinarianAvailabilities" asp-action="Index">Çalışma Saatleri</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Clinics" ? "active" : "")"
+								   asp-area="" asp-controller="Clinics" asp-action="Index">Klinikler</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "ClinicServices" ? "active" : "")"
+								   asp-area="" asp-controller="ClinicServices" asp-action="Index">Hizmetler</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "ExaminationNotes" ? "active" : "")"
+								   asp-area="" asp-controller="ExaminationNotes" asp-action="Index">Muayene Notları</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Pets" ? "active" : "")"
+								   asp-area="" asp-controller="Pets" asp-action="Index">Evcil Hayvanlarım</a>
+							</li>
+						}
+						else if (isVeteriner)
+						{
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Appointments" ? "active" : "")"
+								   asp-area="" asp-controller="Appointments" asp-action="Index">Randevular</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "VeterinarianAvailabilities" ? "active" : "")"
+								   asp-area="" asp-controller="VeterinarianAvailabilities" asp-action="Index">Çalışma Saatleri</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "ExaminationNotes" ? "active" : "")"
+								   asp-area="" asp-controller="ExaminationNotes" asp-action="Index">Muayene Notları</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Veterinarians" ? "active" : "")"
+								   asp-area="" asp-controller="Veterinarians" asp-action="Index">Veteriner Hekimler</a>
+							</li>
+						}
+						else if (isUye)
+						{
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Pets" ? "active" : "")"
+								   asp-area="" asp-controller="Pets" asp-action="Index">Evcil Hayvanlarım</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Appointments" ? "active" : "")"
+								   asp-area="" asp-controller="Appointments" asp-action="Index">Randevular</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Veterinarians" ? "active" : "")"
+								   asp-area="" asp-controller="Veterinarians" asp-action="Index">Veteriner Hekimler</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "Clinics" ? "active" : "")"
+								   asp-area="" asp-controller="Clinics" asp-action="Index">Klinikler</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link @(currentController == "ClinicServices" ? "active" : "")"
+								   asp-area="" asp-controller="ClinicServices" asp-action="Index">Hizmetler</a>
+							</li>
+						}
+					</ul>
+					<partial name="_LoginPartial" />
+				</div>
+			</div>
+		</nav>
+	</header>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - VeterinerKlinigiApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script> 
-    <partial name="_AiAssistantPartial" />  
-    @await RenderSectionAsync("Scripts", required: false)
+	<div class="container">
+		<main role="main" class="pb-4">
+			@RenderBody()
+		</main>
+	</div>
+
+	<footer class="footer-safir py-3 mt-auto">
+		<div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+			<span>&copy; 2026 - <strong>Minik Patiler Veteriner Kliniği</strong> | Randevu ve Hasta Takip Sistemi</span>
+			<a asp-area="" asp-controller="Home" asp-action="Privacy">Gizlilik Politikası</a>
+		</div>
+	</footer>
+
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+	<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="~/js/site.js" asp-append-version="true"></script>
+	<partial name="_AiAssistantPartial" />
+	@await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
