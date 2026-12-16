@@ -48,3 +48,43 @@ Bir üye (ApplicationUser) birden fazla evcil hayvana (Pet) sahip olabilir; her 
 Her randevu (Appointment) bir evcil hayvan (Pet), bir hekim (Veterinarian) ve bir hizmet (ClinicService) ile ilişkilidir.   
 
 
+## Modül Bazlı Geliştirme Raporu
+
+### 1. Ortak Kurulum ve Veritabanı Mimarisi *(Sorumlu: Evra & Khadra - Ortak)*
+- GitHub deposu oluşturularak ekip çalışması başlatıldı ve `.NET 10` MVC projesi yapılandırıldı.
+- İlişkisel veritabanı modeli (Entity sınıfları, foreign key ilişkileri, Code First migration ve `DbContext` / `DbSeeder`) kurgulandı; `Admin` (`b231200576@sakarya.edu.tr` / `sau`), `Veteriner` ve `Üye` rolleri tanımlandı.
+- Ortak `Service` arayüzleri ve sınıfları (`IPetManagementService`, `IAppointmentManagementService` vb.) ile uygulama katmanının temeli oluşturuldu.
+- *ER Diyagramı:* `[ER diyagramı görseli / <img width="5927" height="5960" alt="Veterinary Clinic Management Model-2026-11-25-093321" src="https://github.com/user-attachments/assets/8f5ea8cf-abb9-4001-8b5e-738fb2fc68ba" /> ]` 
+
+### 2. Klinik ve Hizmet Yönetimi *(Sorumlu: Khadra)*
+- Klinik bilgilerinin, çalışma saatlerinin ve sunulan hizmetlerin (muayene, aşı, kısırlaştırma vb. süre ve ücret bilgileriyle birlikte) `Admin` panelinden eklenmesi, listelenmesi, güncellenmesi ve silinmesi (CRUD) sağlandı.
+- Hizmet süreleri ve ücretleri gibi alanlar istemci ve sunucu tarafı doğrulama kurallarıyla (client-side ve server-side validation) desteklendi.
+
+### 3. Veteriner Hekim ve Müsaitlik Yönetimi *(Sorumlu: Khadra)*
+- Veteriner hekimlerin uzmanlık alanları ve bağlı oldukları kliniklerle tanımlanması ve CRUD işlemleri gerçekleştirildi.
+- Hekimlerin verebildiği hizmetlerle eşleştirilmesi yapıldı ve hekim çalışma/müsaitlik saat aralıklarının CRUD işlemleri tamamlandı.
+- 
+### 4. Hayvan Sahibi, Evcil Hayvan ve Aşı/Muayene *(Sorumlu: Evra)*
+* `[Evra tarafından doldurulacak]`
+
+### 5. Randevu Oluşturma ve Çakışma Kontrolü *(Sorumlu: Khadra)*
+- Üye/hayvan sahibinin evcil hayvan, hizmet ve uygun veteriner hekimi seçerek `"Bekliyor"` durumunda randevu oluşturabilmesi sağlandı.
+- JavaScript/jQuery ve AJAX ile dinamik saat/hekim seçimi desteklendi; seçilen hizmet süresi ve hekimin müsaitlik saatleri dikkate alınarak saat çakışması kontrolü uygulandı.
+  
+### 6. Randevu Onay/Red ve Yetki Güvenliği *(Sorumlu: Evra)*
+* `[Evra tarafından doldurulacak]`
+
+### 7. REST API: Hekim ve Ciro Raporlama *(Sorumlu: Khadra)*
+- Belirli bir tarih ve hizmet için uygun hekimleri listeleyen ve hizmet türüne göre randevu sayısı ile ciro raporu sunan REST API uçları (`service-revenue`, `available-veterinarians`) DTO yapılarıyla geliştirildi.
+- Geçerli ve geçersiz senaryolar için uygun HTTP durum kodları (`200 OK`, `400 Bad Request`, `404 Not Found`) döndürüldü.
+
+### 8. REST API: Evcil Hayvan Aşı Geçmişi *(Sorumlu: Evra)*
+* `[Evra tarafından doldurulacak]`
+
+### 9. Yapay Zekâ (MCP) Sunucusu Entegrasyonu *(Sorumlu: Evra)*
+* `[Evra tarafından doldurulacak]`
+
+### 10. Entegrasyon, GitHub ve Raporlama *(Sorumlu: Evra & Khadra - Ortak)*
+- Tüm modüller birleştirilerek uçtan uca test edildi; rol bazlı üst menü (`_Layout.cshtml`) düzenlemeleri ve arayüz bütünlüğü kontrol edildi.
+- `README.md` raporu, ER diyagramı, API istek/cevap örnekleri ve ekran görüntüleri hazırlanarak GitHub deposuna aktarıldı; SABİS `.txt` dosyaları teslim için hazırlandı.
+- *Ekran Görüntüleri ve API Örnekleri:* `[Uygulama ekran görüntüleri ve örnek JSON istek/yanıt blokları buraya eklenecek]` 
