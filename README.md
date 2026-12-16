@@ -63,7 +63,7 @@ Her randevu (Appointment) bir evcil hayvan (Pet), bir hekim (Veterinarian) ve bi
 ### 3. Veteriner Hekim ve Müsaitlik Yönetimi *(Sorumlu: Khadra)*
 - Veteriner hekimlerin uzmanlık alanları ve bağlı oldukları kliniklerle tanımlanması ve CRUD işlemleri gerçekleştirildi.
 - Hekimlerin verebildiği hizmetlerle eşleştirilmesi yapıldı ve hekim çalışma/müsaitlik saat aralıklarının CRUD işlemleri tamamlandı.
-- 
+ 
 ### 4. Hayvan Sahibi, Evcil Hayvan ve Aşı/Muayene *(Sorumlu: Evra)*
 * `[Evra tarafından doldurulacak]`
 
