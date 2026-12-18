@@ -1,11 +1,12 @@
-# minik-patiler-vet-klinik
 # WEB PROGRAMLAMA 2026 - 2027 PROJE ÖDEVİ 
-# Veteriner Kliniği Randevu ve Hasta Takip Sistemi 
+# Veteriner Kliniği Randevu ve Hasta Takip Sistemi - minik-patiler-vet-klinik
 
 ## Proje Künyesi
 * **Geliştiriciler:**
   * Evra Durmaz - B241200072
   * Khadra Khoder - B231200576
+* **Ders Grubu**
+ 1. Öğretim A Grubu Bilişim Sistemleri Mühendisliği
 * **GitHub Deposu:** https://github.com/evra-is-coding/minik-patiler-vet-klinik
 
 ## Proje Tanımı
@@ -95,6 +96,27 @@ Sistemin veritabanı modeli; klinik yönetimi, hekim müsaitlik ve hizmet eşle�
 ### 7. REST API: Hekim ve Ciro Raporlama *(Sorumlu: Khadra Khoder)*
 - Belirli bir tarih ve hizmet için uygun hekimleri listeleyen ve hizmet türüne göre randevu sayısı ile ciro raporu sunan REST API uçları (`service-revenue`, `available-veterinarians`) DTO yapılarıyla geliştirildi.
 - Geçerli ve geçersiz senaryolar için uygun HTTP durum kodları (`200 OK`, `400 Bad Request`, `404 Not Found`) döndürüldü.
+- **`ReportsApiController` (`[Route("api/reports")]`, `[ApiController]`):**
+  - **`GET /api/reports/available-veterinarians?serviceId={id}&date={yyyy-MM-dd}`** *(ör. `GET /api/reports/available-veterinarians?serviceId=1&date=2026-12-15`)*: Seçilen hizmetin bağlı olduğu klinikte bu hizmeti verebilen hekimlerin müsaitlik dilimlerinden `"Reddedildi"` dışındaki randevuları çıkararak boş zaman aralığı olan hekimleri listeler (hizmet süresi `<= 0` ise varsayılan 30 dk).
+    - `400 Bad Request`: `serviceId <= 0` veya `date` parametresi boş gönderildiğinde.
+    - `404 Not Found`: İlgili `serviceId` ile hizmet bulunamadığında.
+    - **Dönen DTO (`AvailableVeterinarianDto`):** `VeterinarianId`, `FullName`, `Specialty`, `ClinicId`, `ClinicName`, `ServiceId`, `ServiceName`, `DurationMinutes`, `ServicePrice`, `QueryDate`, `AvailableSlots` (`TimeSlotDto`: `StartTime`, `EndTime`).
+  - **`GET /api/reports/service-revenue`** *(opsiyonel `?serviceId={id}`; verilmezse tüm hizmetler için rapor döner)*: Hizmet adına göre sıralı randevu sayısı ve ciro raporunu döndürür.
+    - `400 Bad Request`: `serviceId` gönderildiğinde pozitif bir tam sayı değilse (`<= 0`).
+    - `404 Not Found`: Belirtilen `serviceId` ile hizmet bulunamadığında.
+    - **Dönen DTO (`ServiceRevenueReportDto`):** `ServiceId`, `ServiceName`, `ClinicId`, `ClinicName`, `UnitPrice`, `TotalAppointments` (`Status != "Reddedildi"`), `PendingCount` (`"Bekliyor"`), `ApprovedCount` (`"Onaylandı"`), `CompletedCount` (`"Tamamlandı"`), `RejectedCount` (`"Reddedildi"`), `TotalRevenue` (aktif randevu sayısı × birim ücret), `RealizedRevenue` (`"Onaylandı"` veya `"Tamamlandı"` randevu sayısı × birim ücret).
+
+**Örnek İstek ve Yanıt:**
+
+```http
+GET /api/reports/service-revenue?serviceId=1
+```
+
+```json
+[
+  "PowerShell çıktısını buraya yapıştırın"
+]
+```
 
 ### 8. REST API: Evcil Hayvan Aşı Geçmişi *(Sorumlu: Evra)*
 
