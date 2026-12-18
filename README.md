@@ -28,7 +28,7 @@ Bu proje, **ASP.NET Core MVC (.NET 10 LTS)** kullanılarak geliştirilen web tab
 * **Frontend:** Bootstrap 5, HTML5, CSS3, JavaScript, jQuery
 
 ## Veritabanı Modeli (ER Diyagramı) 
-<img width="5927" height="5960" alt="Veterinary Clinic Management Model-2026-11-25-093321" src="https://github.com/user-attachments/assets/8f5ea8cf-abb9-4001-8b5e-738fb2fc68ba" /> 
+![Veritabanı Modeli ER Diyagramı](erDiagram.jpeg)
 Sistemin veritabanı modeli; klinik yönetimi, hekim müsaitlik ve hizmet eşleştirmeleri, evcil hayvan/aşı takibi ve randevu süreçlerini ilişkisel olarak kurgulayacak şekilde tasarlanmıştır.
 
 **Temel Varlıklar (Entities)**
