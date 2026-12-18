@@ -54,7 +54,14 @@ Her randevu (Appointment) bir evcil hayvan (Pet), bir hekim (Veterinarian) ve bi
 - GitHub deposu oluşturularak ekip çalışması başlatıldı ve `.NET 10` MVC projesi yapılandırıldı.
 - İlişkisel veritabanı modeli (Entity sınıfları, foreign key ilişkileri, Code First migration ve `DbContext` / `DbSeeder`) kurgulandı; `Admin` (`b231200576@sakarya.edu.tr` / `sau`) (`b241200072@sakarya.edu.tr` / `sau`), `Veteriner` ve `Üye` rolleri tanımlandı.
 - Ortak `Service` arayüzleri ve sınıfları (`IPetManagementService`, `IAppointmentManagementService` vb.) ile uygulama katmanının temeli oluşturuldu.
-- *ER Diyagramı:* `[ER diyagramı görseli / <img width="5927" height="5960" alt="Veterinary Clinic Management Model-2026-11-25-093321" src="https://github.com/user-attachments/assets/8f5ea8cf-abb9-4001-8b5e-738fb2fc68ba" /> ]` 
+- *ER Diyagramı:* `[ER diyagramı görseli / <img width="5927" height="5960" alt="Veterinary Clinic Management Model-2026-11-25-093321" src="https://github.com/user-attachments/assets/8f5ea8cf-abb9-4001-8b5e-738fb2fc68ba" /> ]`
+- ### 1. Ortak Kurulum ve Veritabanı Mimarisi *(Sorumlu: Evra & Khadra - Ortak)*
+- Entity Framework Core Code First yaklaşımıyla ilişkisel veritabanı modeli (`ApplicationDbContext`, Entity sınıfları, migration'lar) oluşturuldu; `Clinics`, `ClinicServices`, `Veterinarians`, `VeterinarianServices`, `VeterinarianAvailabilities`, `Pets`, `VaccineRecords` ve `Appointments` tabloları tanımlandı. `VeterinarianService` ara tablosunda bileşik anahtar (`VeterinarianId`, `ClinicServiceId`) kurgulandı ve `VeterinarianService` ile `Appointment` ilişkilerinde `OnDelete(DeleteBehavior.Restrict)` uygulanarak cascade silme çakışmaları önlendi.
+- `DbSeeder` ile `Admin` (`b241200072@sakarya.edu.tr` ve `b231200576@sakarya.edu.tr` / şifre: `sau`), `Veteriner` (`veteriner@minikpatiler.com` / `sau`) ve `Üye` (`uye@minikpatiler.com` / `sau`) rolleri/hesapları tanımlandı; başlangıç verisi olarak 2 şube klinik (`Minik Patiler` ve `Minik Patiler Adapazarı Şubesi`), 8 klinik hizmeti, 5 veteriner hekim (`veteriner@minikpatiler.com` hesabı `Ahmet Gün` ile eşleştirilerek), hekim-hizmet eşleşmeleri ve gelecek günlere ait müsaitlik dilimleri idempotent biçimde eklendi.
+- Uygulama iş mantığını düzenli tutmak amacıyla ortak `Service` arayüzleri ve sınıfları (`IPetManagementService`, `IAppointmentManagementService` / `AppointmentManagementService` vb.) ile katmanlı temel oluşturuldu.
+
+
+<img width="5927" height="5960" alt="Veterinary Clinic Management Model-2026-11-25-093321" src="https://github.com/user-attachments/assets/8f5ea8cf-abb9-4001-8b5e-738fb2fc68ba" />
 
 ### 2. Klinik ve Hizmet Yönetimi *(Sorumlu: Khadra)*
 - Klinik bilgilerinin, çalışma saatlerinin ve sunulan hizmetlerin (muayene, aşı, kısırlaştırma vb. süre ve ücret bilgileriyle birlikte) `Admin` panelinden eklenmesi, listelenmesi, güncellenmesi ve silinmesi (CRUD) sağlandı.
