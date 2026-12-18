@@ -147,7 +147,26 @@ GET /api/pets/3/vaccines
   * **`uygun_saatler` (`GetAvailableSlotsAsync`):** `serviceId`, `date` (`yyyy-MM-dd`, `yyyy-M-d`, `dd.MM.yyyy`, `d.M.yyyy`) ve opsiyonel `userEmail` alır. Hizmeti verebilen klinikte görevli hekimlerin müsaitlik aralıklarından `"Reddedildi"` dışındaki randevuları çıkararak (süre `<= 0` ise varsayılan 30 dk) boş `"HH:mm - HH:mm"` dilimlerini ve hizmet/hekim özetini JSON döndürür.
   * **`asi_takvimi` (`GetVaccineScheduleAsync`):** `petId` ve opsiyonel `userEmail` alır; ortak `_petService` üzerinden çalışır. Yalnızca `Admin`, hayvan sahibi (`pet.OwnerId == user.Id`) veya o hayvanda randevusu bulunan `Veteriner` (`a.Veterinarian.UserId == user.Id`) erişebilir (aksi halde `403`). Geçmiş (`pastVaccines`) ve yaklaşan (`upcomingVaccines`, `daysRemaining` alanıyla) aşıları ayırarak döndürür.
   * **`randevu_olustur` (`CreateAppointmentToolAsync`):** `petId`, `clinicServiceId`, `veterinarianId`, `appointmentDateTime` (`yyyy-MM-dd HH:mm` ve `yyyy-M-d HH:mm`, `yyyy-MM-dd H:mm`, `yyyy-M-d H:mm`, `dd.MM.yyyy HH:mm` formatları) ve opsiyonel `userEmail` alır. Yalnızca `Admin` veya `Üye` rolü oluşturabilir (`403`) ve `Admin` dışındakiler sadece kendi evcil hayvanı adına işlem yapabilir (`403`). Kaydı `"Bekliyor"` durumunda `_appointmentService.CreateAppointmentAsync` ile çakışma/müsaitlik kontrollerinden geçirerek oluşturur ve sonucu (`success`, `message`, `createdBy`, `appointment`) JSON döndürür.
-* **MCP İstemci Çağrı Ekran Görüntüsü:** `[MCP istemcisinden alınan araç çağrısı ekran görüntüsü buraya eklenecek]`
+* **MCP İstemci Çağrı Ekran Görüntüleri:**
+
+**`uygun_saatler` Aracı Çağrısı:**
+
+  ![MCP uygun_saatler Araç Çağrısı](uygun_saatler.png)
+
+  *`uygun_saatler` aracının MCP Inspector üzerinden çalıştırılması ve dönen JSON çıktısı.*
+
+  **`asi_takvimi` Aracı Çağrısı:**
+
+  ![MCP asi_takvimi Araç Çağrısı](asi_takvimi.png)
+
+  *`asi_takvimi` aracının MCP Inspector üzerinden çalıştırılması ve dönen JSON çıktısı.*
+
+  **`randevu_olustur` Aracı Çağrısı:**
+
+  ![MCP randevu_olustur Araç Çağrısı](randevu_olustur.png)
+
+  *`randevu_olustur` aracının MCP Inspector üzerinden çalıştırılması ve dönen JSON çıktısı.*
+
 
 ### 10. Entegrasyon, GitHub ve Raporlama *(Sorumlu: Evra & Khadra - Ortak)*
 
