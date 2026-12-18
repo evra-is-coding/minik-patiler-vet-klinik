@@ -84,7 +84,42 @@ Her randevu (Appointment) bir evcil hayvan (Pet), bir hekim (Veterinarian) ve bi
 - Geçerli ve geçersiz senaryolar için uygun HTTP durum kodları (`200 OK`, `400 Bad Request`, `404 Not Found`) döndürüldü.
 
 ### 8. REST API: Evcil Hayvan Aşı Geçmişi *(Sorumlu: Evra)*
-* `[Evra tarafından doldurulacak]`
+### 8. REST API: Evcil Hayvan Aşı Geçmişi *(Sorumlu: Evra)*
+
+* `PetVaccinesApiController` (`GET /api/pets/{petId}/vaccines`) ucu geliştirildi; Entity nesneleri doğrudan dışarı açılmadan `PetVaccineHistoryResponseDto` ve `VaccineRecordItemDto` sınıflarıyla özet JSON yanıtı döndürüldü.
+* Veritabanı okumalarında performans için `.AsNoTracking()` kullanıldı ve aşı kayıtları bugünün tarihine göre iki ayrı listede sunuldu:
+  * `pastVaccines`: Uygulama tarihi bugün ve öncesi olan kayıtlar (en güncelden eskiye, `status: "Uygulandı"`, sonraki doz tarihi varsa kalan/geçen gün bilgisiyle).
+  * `upcomingVaccines`: Sonraki doz tarihi bugün ve sonrası olan planlı kayıtlar (en yakın tarihten itibaren, `status: "Bugün"` veya `"Yaklaşan Doz"`).
+* **Hata ve Durum Kodu Kontrolleri (PowerShell `Invoke-WebRequest` ile test edildi):**
+  * `200 OK`: `/api/pets/3/vaccines` -> Geçerli kayıt ve DTO JSON çıktısı.
+  * `400 Bad Request`: `/api/pets/0/vaccines` -> `petId <= 0` olduğunda doğrulama hatası mesajı.
+  * `404 Not Found`: `/api/pets/9999/vaccines` -> Kayıt bulunamadığında hata mesajı.
+
+**Örnek İstek ve Yanıt:**
+
+```http
+GET /api/pets/3/vaccines
+
+{
+  "petId": 3,
+  "petName": "tiramisu",
+  "species": "Kedi",
+  "breed": "siyam",
+  "totalVaccineCount": 1,
+  "pastVaccineCount": 1,
+  "upcomingVaccineCount": 0,
+  "pastVaccines": [
+    {
+      "id": 1,
+      "vaccineName": "Karma Aşı",
+      "administeredDate": "2026-11-22T00:00:00",
+      "nextDueDate": "2026-12-10T00:00:00",
+      "daysUntilNextDue": -1,
+      "status": "Uygulandı"
+    }
+  ],
+  "upcomingVaccines": []
+}
 
 ### 9. Yapay Zekâ (MCP) Sunucusu Entegrasyonu *(Sorumlu: Evra)*
 * `[Evra tarafından doldurulacak]`
