@@ -11,7 +11,7 @@
 ## Proje Tanımı
 Bu proje, **ASP.NET Core MVC (.NET 10 LTS)** kullanılarak geliştirilen web tabanlı bir **Veteriner Kliniği Randevu ve Hasta Takip Sistemi**dir. Uygulama; veteriner kliniklerinin sunduğu hizmetleri, veteriner hekimlerin uzmanlık alanlarını ve müsaitlik saatlerini, hayvan sahiplerinin evcil hayvan ve aşı kayıtlarını ile randevu süreçlerini uçtan uca yönetmeyi amaçlamaktadır.
 
-## Temel Özellikler (Planlanan)
+## Temel Özellikler 
 * **Klinik ve Hizmet Yönetimi:** Klinik çalışma saatleri, sunulan hizmetler, süre ve ücret tanımlamaları.
 * **Veteriner Hekim Yönetimi:** Hekim uzmanlık alanları, verebildikleri hizmetler ve çalışma/müsaitlik saatleri.
 * **Hayvan Sahibi ve Evcil Hayvan Takibi:** Üye kaydı, evcil hayvan profilleri, aşı takvimi kayıtları ve hekim muayene notları.
