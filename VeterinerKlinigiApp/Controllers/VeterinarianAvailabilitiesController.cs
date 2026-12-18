@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigiApp.Data;
@@ -28,6 +29,7 @@ namespace VeterinerKlinigiApp.Controllers
         }
 
         // GET: VeterinarianAvailabilities/Create
+        [Authorize(Roles = "Admin,Veteriner")]
         public async Task<IActionResult> Create(int? veterinarianId = null)
         {
             await PopulateVeterinariansSelectListAsync(veterinarianId);
@@ -47,6 +49,7 @@ namespace VeterinerKlinigiApp.Controllers
         }
 
         // POST: VeterinarianAvailabilities/Create
+        [Authorize(Roles = "Admin,Veteriner")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(VeterinarianAvailability availability)
@@ -68,6 +71,7 @@ namespace VeterinerKlinigiApp.Controllers
         }
 
         // GET: VeterinarianAvailabilities/Edit/5
+        [Authorize(Roles = "Admin,Veteriner")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -80,6 +84,7 @@ namespace VeterinerKlinigiApp.Controllers
         }
 
         // POST: VeterinarianAvailabilities/Edit/5
+        [Authorize(Roles = "Admin,Veteriner")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, VeterinarianAvailability availability)
@@ -112,6 +117,7 @@ namespace VeterinerKlinigiApp.Controllers
         }
 
         // GET: VeterinarianAvailabilities/Delete/5
+        [Authorize(Roles = "Admin,Veteriner")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
@@ -127,6 +133,7 @@ namespace VeterinerKlinigiApp.Controllers
         }
 
         // POST: VeterinarianAvailabilities/Delete/5
+        [Authorize(Roles = "Admin,Veteriner")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -156,4 +163,4 @@ namespace VeterinerKlinigiApp.Controllers
             ViewData["VeterinarianId"] = new SelectList(veterinarians, "Id", "DisplayText", selectedVeterinarianId);
         }
     }
-}   
+}
