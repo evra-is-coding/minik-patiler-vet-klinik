@@ -244,12 +244,15 @@ Ana sayfa hem oturum açmamış ziyaretçiler hem de giriş yapmış kullanıcı
 
 
 ### EK ÖZELLİK: Minik Patiler Yapay Zeka Asistanı *(Geliştiren: Khadra Khoder)*
-* `Views/Shared/_AiAssistantPartial.cshtml` sohbet penceresi (`_Layout.cshtml` içine partial view olarak entegre) ve `AssistantController` (`Ask`) ucu eklendi.
-* Oturum açan kullanıcının kimliği `ClaimTypes.NameIdentifier` üzerinden doğrulanır (giriş yapılmamışsa `401 Unauthorized`, boş mesajda `400 Bad Request` döner); yalnızca ilgili üyeye ait evcil hayvan ve randevu verileri `_petService.GetPetsByOwnerIdAsync` ile `_appointmentService.GetAppointmentsByOwnerIdAsync` servislerinden çekilir.
-* Gelen mesaj `tr-TR` kültürüyle küçük harfe dönüştürülür, mesajda kullanıcının kayıtlı bir evcil hayvanının adı geçiyorsa yanıt o hayvana filtrelenir ve anahtar kelime tabanlı akışla şu 4 başlıkta yanıt üretilir:
+## Ek Özellikler
+
+### Minik Patiler — Kural Tabanlı Akıllı Klinik Asistanı *(Geliştiren: Khadra Khoder)*
+
+* `Views/Shared/_AiAssistantPartial.cshtml` sohbet penceresi (`_Layout.cshtml` içine partial view olarak entegre) ve `AssistantController` (`[Authorize]`, `[Route("Assistant")]`) eklendi.
+* Sohbet istekleri `AssistantQueryRequest` (`Message`) modeliyle `Ask` aksiyonuna gönderilir; oturum açan kullanıcının kimliği `ClaimTypes.NameIdentifier` üzerinden doğrulanır (giriş yapılmamışsa `401 Unauthorized`, boş mesajda `400 Bad Request` döner). Yalnızca ilgili üyeye ait evcil hayvan ve randevu verileri `_petService.GetPetsByOwnerIdAsync` ile `_appointmentService.GetAppointmentsByOwnerIdAsync` servislerinden çekilir.
+* Asistan, harici bir LLM API'si yerine yerel ve **anahtar kelime/kural tabanlı** çalışır: gelen mesaj `tr-TR` kültürüyle küçük harfe dönüştürülür, mesajda kullanıcının kayıtlı bir evcil hayvanının adı geçiyorsa yanıt o hayvana filtrelenir ve şu 4 başlıkta cevap üretilir:
   * **Aşı geçmişi ve yaklaşan aşılar** (`aşı`, `asi`, `doz`, `takvim`): Yaklaşan planlı aşılar ve kalan gün sayısı ile son 3 uygulanan aşı listelenir.
   * **Muayene notları** (`muayene`, `not`, `teşhis`, `teshis`, `sonuç`, `sonuc`): `ExaminationNote` alanı dolu olan son 5 randevu; hayvan, hizmet ve hekim bilgisiyle gösterilir.
   * **Randevu durumu** (`randevu`, `onay`, `saat`, `tarih`): Son/yaklaşan 5 randevu tarih, hizmet, hekim ve `Status` bilgisiyle listelenir.
   * **Genel özet** (diğer sorular): Kayıtlı her evcil hayvan için sıradaki aşı ve son/yaklaşan randevu özeti döndürülür.
-
 
