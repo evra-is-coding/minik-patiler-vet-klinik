@@ -19,6 +19,17 @@ Bu proje, **ASP.NET Core MVC (.NET 10 LTS)** kullanılarak geliştirilen web tab
 * **REST API & Raporlama:** LINQ sorguları ile filtrelenmiş hekim, aşı geçmişi ve ciro raporlama uçları.
 * **Yapay Zekâ (MCP) Entegrasyonu:** uygun_saatler, asi_takvimi ve randevu_olustur araçlarını sunan yetkilendirilmiş MCP sunucusu.
 
+## Kullanılan Teknolojiler
+* **Backend:** ASP.NET Core MVC (.NET 10 LTS), C#, Entity Framework Core (Code First, Migration), LINQ
+* **Veritabanı:** SQL Server 
+* **Kimlik Doğrulama & Yetkilendirme:** ASP.NET Core Identity (Admin , Veteriner , Üye rolleri)
+* **Yapay Zekâ Entegrasyonu:** ModelContextProtocol.AspNetCore (MCP C# SDK)
+* **Frontend:** Bootstrap 5, HTML5, CSS3, JavaScript, jQuery
+
+## Veritabanı Modeli (ER Diyagramı) 
+<img width="5927" height="5960" alt="Veterinary Clinic Management Model-2026-11-25-093321" src="https://github.com/user-attachments/assets/8f5ea8cf-abb9-4001-8b5e-738fb2fc68ba" /> 
+Sistemin veritabanı modeli; klinik yönetimi, hekim müsaitlik ve hizmet eşleştirmeleri, evcil hayvan/aşı takibi ve randevu süreçlerini ilişkisel olarak kurgulayacak şekilde tasarlanmıştır.
+
 **Temel Varlıklar (Entities)**
 
 * **IdentityUser (ASP.NET Core Identity):** Kullanıcı hesaplarını ve rol (`Admin`, `Veteriner`, `Üye`) bilgilerini saklar. `ApplicationDbContext` doğrudan `IdentityDbContext` sınıfından türer (`Models/ApplicationUser.cs` içi boş olarak yer alır, aktif olarak kullanılmamaktadır).
@@ -39,45 +50,15 @@ Bu proje, **ASP.NET Core MVC (.NET 10 LTS)** kullanılarak geliştirilen web tab
 * Her randevu (`Appointment`) bir evcil hayvan (`Pet`), bir hekim (`Veterinarian`) ve bir hizmet (`ClinicService`) ile ilişkilidir.
 * Cascade silme çakışmalarını önlemek için `VeterinarianService` (`Veterinarian`, `ClinicService`) ve `Appointment` (`Veterinarian`, `ClinicService`) ilişkilerinde `OnDelete(DeleteBehavior.Restrict)` kuralı uygulanmıştır.
 
-## Kullanılan Teknolojiler
-* **Backend:** ASP.NET Core MVC (.NET 10 LTS), C#, Entity Framework Core (Code First, Migration), LINQ
-* **Veritabanı:** SQL Server 
-* **Kimlik Doğrulama & Yetkilendirme:** ASP.NET Core Identity (Admin , Veteriner , Üye rolleri)
-* **Yapay Zekâ Entegrasyonu:** ModelContextProtocol.AspNetCore (MCP C# SDK)
-* **Frontend:** Bootstrap 5, HTML5, CSS3, JavaScript, jQuery
-
-## Veritabanı Modeli (ER Diyagramı) 
-<img width="5927" height="5960" alt="Veterinary Clinic Management Model-2026-11-25-093321" src="https://github.com/user-attachments/assets/8f5ea8cf-abb9-4001-8b5e-738fb2fc68ba" /> 
-Sistemin veritabanı modeli; klinik yönetimi, hekim müsaitlik ve hizmet eşleştirmeleri, evcil hayvan/aşı takibi ve randevu süreçlerini ilişkisel olarak kurgulayacak şekilde tasarlanmıştır.
-**Temel Varlıklar (Entities)**
-ApplicationUser: ASP.NET Core Identity yapısına dayanan kullanıcı hesabıdır (Admin, Veteriner, Üye rollerini ve kullanıcı bilgilerini tutar).
-Clinic: Veteriner kliniğinin adı, adres, telefon ve günlük çalışma saatleri (OpeningTime, ClosingTime) bilgilerini saklar.
-ClinicService: Kliniğin sunduğu hizmetleri (muayene, aşı, kısırlaştırma vb.), hizmet süresini (DurationMinutes) ve ücretini (Price) tutar.
-Veterinarian: Hekim bilgilerini, uzmanlık alanını (Specialty) ve ilgili klinik / kullanıcı hesabını ilişkilendirir.
-VeterinarianService: Veteriner hekim ile verebildiği hizmetler arasındaki çoktan çoka ilişkiyi kuran bağlantı tablosudur .
-VeterinarianAvailability: Hekimin randevu verilebilecek uygun zaman aralıklarını (StartTime, EndTime) tanımlar.
-Pet: Üyeye (hayvan sahibine) ait evcil hayvanın ad, tür, ırk, doğum tarihi, kilo ve isteğe bağlı fotoğraf bilgilerini tutar.
-VaccineRecord: Evcil hayvanın uygulanan aşılarını (VaccineName, AdministeredDate) ve bir sonraki doz tarihini (NextDueDate) kaydeder.  
-Appointment: Evcil hayvan, hekim ve hizmet bazında oluşturulan randevu zamanını, onay durumunu (Status) ve tamamlanan randevulara girilen muayene notunu (ExaminationNote) saklar.   
-**Başlıca İlişkiler**
-Bir klinik (Clinic) birden fazla hizmet (ClinicService) sunabilir ve birden fazla veteriner hekim (Veterinarian) çalıştırabilir. 
-Veteriner hekimler ve hizmetler VeterinarianService üzerinden eşleşir; her hekimin kendi VeterinarianAvailability kayıtları bulunur.  
-Bir üye (ApplicationUser) birden fazla evcil hayvana (Pet) sahip olabilir; her evcil hayvanın birden fazla aşı kaydı (VaccineRecord) ve randevusu (Appointment) olabilir. 
-Her randevu (Appointment) bir evcil hayvan (Pet), bir hekim (Veterinarian) ve bir hizmet (ClinicService) ile ilişkilidir.   
 
 
 ## Ekip İçi İş Bölümü Bazlı Geliştirme Raporu
 
 ### 1. Ortak Kurulum ve Veritabanı Mimarisi *(Sorumlu: Evra Durmaz & Khadra Khoder - Ortak)*
 - GitHub deposu oluşturularak ekip çalışması başlatıldı ve `.NET 10` MVC projesi yapılandırıldı.
-- İlişkisel veritabanı modeli (Entity sınıfları, foreign key ilişkileri, Code First migration ve `DbContext` / `DbSeeder`) kurgulandı; `Admin` (`b231200576@sakarya.edu.tr` / `sau`) (`b241200072@sakarya.edu.tr` / `sau`), `Veteriner` ve `Üye` rolleri tanımlandı.
-- Ortak `Service` arayüzleri ve sınıfları (`IPetManagementService`, `IAppointmentManagementService` vb.) ile uygulama katmanının temeli oluşturuldu.
-- *ER Diyagramı:* `[ER diyagramı görseli / <img width="5927" height="5960" alt="Veterinary Clinic Management Model-2026-11-25-093321" src="https://github.com/user-attachments/assets/8f5ea8cf-abb9-4001-8b5e-738fb2fc68ba" /> ]`
-- ### 1. Ortak Kurulum ve Veritabanı Mimarisi *(Sorumlu: Evra Durmaz & Khadra Khoder - Ortak)*
 - Entity Framework Core Code First yaklaşımıyla ilişkisel veritabanı modeli (`ApplicationDbContext`, Entity sınıfları, migration'lar) oluşturuldu; `Clinics`, `ClinicServices`, `Veterinarians`, `VeterinarianServices`, `VeterinarianAvailabilities`, `Pets`, `VaccineRecords` ve `Appointments` tabloları tanımlandı. `VeterinarianService` ara tablosunda bileşik anahtar (`VeterinarianId`, `ClinicServiceId`) kurgulandı ve `VeterinarianService` ile `Appointment` ilişkilerinde `OnDelete(DeleteBehavior.Restrict)` uygulanarak cascade silme çakışmaları önlendi.
 - `DbSeeder` ile `Admin` (`b241200072@sakarya.edu.tr` ve `b231200576@sakarya.edu.tr` / şifre: `sau`), `Veteriner` (`veteriner@minikpatiler.com` / `sau`) ve `Üye` (`uye@minikpatiler.com` / `sau`) rolleri/hesapları tanımlandı; başlangıç verisi olarak 2 şube klinik (`Minik Patiler` ve `Minik Patiler Adapazarı Şubesi`), 8 klinik hizmeti, 5 veteriner hekim (`veteriner@minikpatiler.com` hesabı `Ahmet Gün` ile eşleştirilerek), hekim-hizmet eşleşmeleri ve gelecek günlere ait müsaitlik dilimleri idempotent biçimde eklendi.
 - Uygulama iş mantığını düzenli tutmak amacıyla ortak `Service` arayüzleri ve sınıfları (`IPetManagementService`, `IAppointmentManagementService` / `AppointmentManagementService` vb.) ile katmanlı temel oluşturuldu.
-
 
 ### 2. Klinik ve Hizmet Yönetimi *(Sorumlu: Khadra Khoder)*
 - Klinik bilgilerinin, çalışma saatlerinin ve sunulan hizmetlerin (muayene, aşı, kısırlaştırma vb. süre ve ücret bilgileriyle birlikte) `Admin` panelinden eklenmesi, listelenmesi, güncellenmesi ve silinmesi (CRUD) sağlandı.
