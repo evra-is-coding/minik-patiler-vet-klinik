@@ -1,5 +1,5 @@
 # WEB PROGRAMLAMA 2026 - 2027 PROJE ÖDEVİ 
-# Veteriner Kliniği Randevu ve Hasta Takip Sistemi - minik-patiler-vet-klinik
+# Veteriner Kliniği Randevu ve Hasta Takip Sistemi // minik-patiler-vet-klinik
 
 ## Proje Künyesi
 * **Geliştiriciler:**
@@ -85,7 +85,7 @@ Sistemin veritabanı modeli; klinik yönetimi, hekim müsaitlik ve hizmet eşle�
 - Üye/hayvan sahibinin evcil hayvan, hizmet ve uygun veteriner hekimi seçerek `"Bekliyor"` durumunda randevu oluşturabilmesi sağlandı.
 - JavaScript/jQuery ve AJAX ile dinamik saat/hekim seçimi desteklendi; seçilen hizmet süresi ve hekimin müsaitlik saatleri dikkate alınarak saat çakışması kontrolü uygulandı.
   
-### 6. Randevu Onay/Red ve Yetki Güvenliği *(Sorumlu: Evra)*
+### 6. Randevu Onay/Red ve Yetki Güvenliği *(Sorumlu: Evra Durmaz)*
 * **`AppointmentsController` (`[Authorize]`):**
   * Tüm durum değiştiren POST aksiyonları (`Approve`, `Reject`, `Create`) `[ValidateAntiForgeryToken]` ile CSRF saldırılarına karşı korundu.
   * **`Index` ve `Details`:** Üyeler `_appointmentService.GetAppointmentsByOwnerIdAsync(userId)` üzerinden kendi randevularını görür; detay görüntülemede hayvan sahibi (`appointment.Pet.OwnerId == userId`) ve sorumlu veteriner (`appointment.Veterinarian.UserId == userId`) doğrulaması yapılır.
@@ -118,7 +118,7 @@ GET /api/reports/service-revenue?serviceId=1
 ]
 ```
 
-### 8. REST API: Evcil Hayvan Aşı Geçmişi *(Sorumlu: Evra)*
+### 8. REST API: Evcil Hayvan Aşı Geçmişi *(Sorumlu: Evra Durmaz)*
 
 * `PetVaccinesApiController` (`GET /api/pets/{petId}/vaccines`) ucu geliştirildi; Entity nesneleri doğrudan dışarı açılmadan `PetVaccineHistoryResponseDto` ve `VaccineRecordItemDto` sınıflarıyla özet JSON yanıtı döndürüldü.
 * Veritabanı okumalarında performans için `.AsNoTracking()` kullanıldı ve aşı kayıtları bugünün tarihine göre iki ayrı listede sunuldu:
@@ -218,7 +218,7 @@ Projeye özgü olarak **Canva** üzerinde iki ayrı görsel varlık hazırlanara
 
 - **Ziyaretçi (Giriş Yapmamış):** Ana Sayfa, Veteriner Hekimler, Klinikler, Hizmetler
 - **Üye (Hayvan Sahibi):** Ana Sayfa, Evcil Hayvanlarım, Randevular, Veteriner Hekimler, Klinikler, Hizmetler
-- **Veteriner Hekim:** Ana Sayfa, Randevular, Çalışma Saatleri, Muayene Notları, Veteriner Hekimler
+- **Veteriner Hekim:** Ana Sayfa, Randevular, Çalışma Saatleri, Muayene Notları, Veteriner Hekimler, Evcil Hayvanlarım
 - **Admin:** Ana Sayfa, Randevular, Veteriner Hekimler, Çalışma Saatleri, Klinikler, Hizmetler, Muayene Notları, Evcil Hayvanlarım
 
 ### Giriş Durumuna Duyarlı Ana Sayfa (`Views/Home/Index.cshtml`)
@@ -244,9 +244,6 @@ Ana sayfa hem oturum açmamış ziyaretçiler hem de giriş yapmış kullanıcı
 
 
 ### EK ÖZELLİK: Minik Patiler Yapay Zeka Asistanı *(Geliştiren: Khadra Khoder)*
-## Ek Özellikler
-
-### Minik Patiler — Kural Tabanlı Akıllı Klinik Asistanı *(Geliştiren: Khadra Khoder)*
 
 * `Views/Shared/_AiAssistantPartial.cshtml` sohbet penceresi (`_Layout.cshtml` içine partial view olarak entegre) ve `AssistantController` (`[Authorize]`, `[Route("Assistant")]`) eklendi.
 * Sohbet istekleri `AssistantQueryRequest` (`Message`) modeliyle `Ask` aksiyonuna gönderilir; oturum açan kullanıcının kimliği `ClaimTypes.NameIdentifier` üzerinden doğrulanır (giriş yapılmamışsa `401 Unauthorized`, boş mesajda `400 Bad Request` döner). Yalnızca ilgili üyeye ait evcil hayvan ve randevu verileri `_petService.GetPetsByOwnerIdAsync` ile `_appointmentService.GetAppointmentsByOwnerIdAsync` servislerinden çekilir.
