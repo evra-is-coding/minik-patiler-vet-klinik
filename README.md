@@ -208,10 +208,17 @@ Ana sayfa hem oturum açmamış ziyaretçiler hem de giriş yapmış kullanıcı
 
 **Uygulama Ekran Görüntüleri:**
 
-* **Ana Sayfa (Ziyaretçi Görünümü):** `[Ana sayfa ekran görüntüsü buraya eklenecek]`
-* **Veteriner Hekimler / Klinikler / Hizmetler:** `[Hekim ve hizmet listeleme ekran görüntüsü buraya eklenecek]`
-* **Evcil Hayvanlarım ve Aşı Geçmişi:** `[Pet ve aşı ekran görüntüsü buraya eklenecek]`
-* **Randevu Oluşturma ve Onay/Red Paneli:** `[Randevu ve yetkili onay ekran görüntüsü buraya eklenecek]`
+* **Ana Sayfa (Ziyaretçi Görünümü):**
+![Ana Sayfa Ziyaretçi Görünümü](01-anasayfa-ziyaretci.png)
+*log in yapılmamış ana sayfa görünümü*
+![Ana Sayfa Giriş Yapılmış Görünümü](02-anasayfa-uye-veya-admin.png)
+*Log in yapılmış ana sayfa görünümü*
+* **Veteriner Hekimler / Klinikler / Hizmetler:**
+![Hekimler ve Hizmetler](hekimler_ve_hizmetleri.png)
+* **Evcil Hayvanlarım ve Aşı Geçmişi:**
+![Evcil Hayvanlarım](mypets.png)
+* **Randevu Oluşturma ve Onay/Red Paneli:**
+![Randevu ve Yetkili Onayı](randevu_ve_yetkiliOnay.png)
 
 
 ### EK ÖZELLİK: Minik Patiler Yapay Zeka Asistanı *(Geliştiren: Khadra Khoder)*
