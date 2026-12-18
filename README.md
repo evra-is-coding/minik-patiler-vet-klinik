@@ -208,7 +208,7 @@ Ana sayfa hem oturum açmamış ziyaretçiler hem de giriş yapmış kullanıcı
 
 **Uygulama Ekran Görüntüleri:**
 
-* **Ana Sayfa (Ziyaretçi Görünümü):**
+* **Ana Sayfa:**
 ![Ana Sayfa Ziyaretçi Görünümü](01-anasayfa-ziyaretci.png)
 *log in yapılmamış ana sayfa görünümü*
 ![Ana Sayfa Giriş Yapılmış Görünümü](02-anasayfa-uye-veya-admin.png)
