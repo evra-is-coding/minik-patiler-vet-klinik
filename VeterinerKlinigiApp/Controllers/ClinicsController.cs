@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigiApp.Data;
 using VeterinerKlinigiApp.Models;
@@ -35,12 +36,14 @@ namespace VeterinerKlinigiApp.Controllers
         }
 
         // GET: Clinics/Create
+        [Authorize(Roles = "Admin,Veteriner")]
         public IActionResult Create()
         {
             return View();
         }
 
         // POST: Clinics/Create
+        [Authorize(Roles = "Admin,Veteriner")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Clinic clinic)
@@ -60,6 +63,7 @@ namespace VeterinerKlinigiApp.Controllers
         }
 
         // GET: Clinics/Edit/5
+        [Authorize(Roles = "Admin,Veteriner")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -70,6 +74,7 @@ namespace VeterinerKlinigiApp.Controllers
         }
 
         // POST: Clinics/Edit/5
+        [Authorize(Roles = "Admin,Veteriner")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Clinic clinic)
@@ -100,6 +105,7 @@ namespace VeterinerKlinigiApp.Controllers
         }
 
         // GET: Clinics/Delete/5
+        [Authorize(Roles = "Admin,Veteriner")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
@@ -110,6 +116,7 @@ namespace VeterinerKlinigiApp.Controllers
         }
 
         // POST: Clinics/Delete/5
+        [Authorize(Roles = "Admin,Veteriner")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -123,4 +130,4 @@ namespace VeterinerKlinigiApp.Controllers
             return RedirectToAction(nameof(Index));
         }
     }
-} 
+}
