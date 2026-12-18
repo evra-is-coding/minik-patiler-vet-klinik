@@ -52,7 +52,7 @@ Her randevu (Appointment) bir evcil hayvan (Pet), bir hekim (Veterinarian) ve bi
 
 ### 1. Ortak Kurulum ve Veritabanı Mimarisi *(Sorumlu: Evra & Khadra - Ortak)*
 - GitHub deposu oluşturularak ekip çalışması başlatıldı ve `.NET 10` MVC projesi yapılandırıldı.
-- İlişkisel veritabanı modeli (Entity sınıfları, foreign key ilişkileri, Code First migration ve `DbContext` / `DbSeeder`) kurgulandı; `Admin` (`b231200576@sakarya.edu.tr` / `sau`), `Veteriner` ve `Üye` rolleri tanımlandı.
+- İlişkisel veritabanı modeli (Entity sınıfları, foreign key ilişkileri, Code First migration ve `DbContext` / `DbSeeder`) kurgulandı; `Admin` (`b231200576@sakarya.edu.tr` / `sau`) (`b241200072@sakarya.edu.tr` / `sau`), `Veteriner` ve `Üye` rolleri tanımlandı.
 - Ortak `Service` arayüzleri ve sınıfları (`IPetManagementService`, `IAppointmentManagementService` vb.) ile uygulama katmanının temeli oluşturuldu.
 - *ER Diyagramı:* `[ER diyagramı görseli / <img width="5927" height="5960" alt="Veterinary Clinic Management Model-2026-11-25-093321" src="https://github.com/user-attachments/assets/8f5ea8cf-abb9-4001-8b5e-738fb2fc68ba" /> ]` 
 
