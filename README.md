@@ -169,6 +169,51 @@ GET /api/pets/3/vaccines
   * **`randevu_olustur` (`CreateAppointmentToolAsync`):** `petId`, `clinicServiceId`, `veterinarianId`, `appointmentDateTime` (`yyyy-MM-dd HH:mm` ve `yyyy-M-d HH:mm`, `yyyy-MM-dd H:mm`, `yyyy-M-d H:mm`, `dd.MM.yyyy HH:mm` formatları) ve opsiyonel `userEmail` alır. Yalnızca `Admin` veya `Üye` rolü oluşturabilir (`403`) ve `Admin` dışındakiler sadece kendi evcil hayvanı adına işlem yapabilir (`403`). Kaydı `"Bekliyor"` durumunda `_appointmentService.CreateAppointmentAsync` ile çakışma/müsaitlik kontrollerinden geçirerek oluşturur ve sonucu (`success`, `message`, `createdBy`, `appointment`) JSON döndürür.
 * **MCP İstemci Çağrı Ekran Görüntüsü:** `[MCP istemcisinden alınan araç çağrısı ekran görüntüsü buraya eklenecek]`
 
+### 10. Entegrasyon, GitHub ve Raporlama *(Sorumlu: Evra & Khadra - Ortak)*
+
+* Tüm modüller en baştan `main` dalında birleştirilerek uçtan uca test edildi; rol bazlı üst menü (`_Layout.cshtml`, `2007fa8`), ek uzman hekim/hizmet/müsaitlik seed verileri (`345e2fe`) ve sohbet asistanı (`05b7b66`) projeye entegre edildi.
+* **Arayüz Tasarımı ve Kurumsal Kimlik (`715afaa`):**
+Uygulamanın ön yüzü **ASP.NET Core MVC (Razor Views)**, **Bootstrap 5**, **HTML5**, **CSS3**, **JavaScript**, **jQuery** ve **Bootstrap Icons** kullanılarak duyarlı (responsive) ve sade bir yapıda geliştirilmiştir. Tasarım süreci, tüm sayfalarda görsel bütünlük sağlamak amacıyla merkezi stil yönetimi (`wwwroot/css/site.css`) ve ortak şablon (`Views/Shared/_Layout.cshtml`) üzerinden yürütülmüştür.
+
+### Görsel Kimlik, Renk Paleti ve Marka Öğeleri
+Klinik güvenini ve evcil dost sıcaklığını bir araya getirmek amacıyla **Safir & Altın** renk paleti tercih edilmiş, renkler CSS değişkenleri (`:root`) ile merkezi olarak tanımlanmıştır:
+
+| Kullanım Alanı | Renk Adı | Hex Kodu |
+| :--- | :--- | :--- |
+| Üst menü (navbar), başlıklar, tablo başlıkları ve birincil butonlar | Ana Mavi | `#1E4E79` |
+| Üzerine gelme (hover), odaklanma ve alt bilgi (footer) alanı | Koyu Mavi | `#144173` |
+| Vurgu rozetleri, ikonlar, aktif sekme göstergesi ve ana eylem butonları | Ana Sarı | `#FFC107` |
+| Sayfa arka planı ve yumuşak kart yüzey geçişleri | Açık Zemin Tonu | `#F2F6FC` |
+
+Projeye özgü olarak **Canva** üzerinde iki ayrı görsel varlık hazırlanarak `wwwroot/images/` dizinine eklenmiştir:
+- **`minikpatiler-logo.png`:** Çoklu pati izi ve yuvarlak hatlı klinik adından oluşan ana logo; ana sayfadaki karşılama alanında beyaz çerçeveli rozet içinde sergilenmektedir.
+- **`minikpatiler-favicon.png`:** Küçük boyutlarda okunabilirliği korumak amacıyla yazısız pati izi olarak tasarlanan simge; hem tarayıcı sekmesinde (`favicon`) hem de üst menüdeki marka rozetinde kullanılmaktadır.
+
+### Merkezi Tema ve Alt Sayfa Tutarlılığı
+`wwwroot/css/site.css` dosyasında tanımlanan `.navbar-safir`, `.btn-safir`, `.btn-altin`, `.card`, `.table` ve `.footer-safir` kuralları sayesinde; ana sayfa dışındaki tüm yönetim ve listeleme sayfaları (**Randevular**, **Veteriner Hekimler**, **Çalışma Saatleri**, **Klinikler**, **Hizmetler**, **Muayene Notları** ve **Evcil Hayvanlarım**) tek bir tasarım dilinde otomatik olarak şekillenmektedir. Ortak şablon içerisinde kullanıcı oturum bileşeni (`_LoginPartial`) ve sağ alt köşede yer alan akıllı klinik asistanı (`_AiAssistantPartial`) tüm sayfalarda erişilebilir tutulmuştur.
+
+### Rol Bazlı Üst Menü (Navigation) Akışı
+Üst menü, kullanıcının giriş durumuna ve sahip olduğu role göre dinamik olarak şekillenmektedir:
+
+- **Ziyaretçi (Giriş Yapmamış):** Ana Sayfa, Veteriner Hekimler, Klinikler, Hizmetler
+- **Üye (Hayvan Sahibi):** Ana Sayfa, Evcil Hayvanlarım, Randevular, Veteriner Hekimler, Klinikler, Hizmetler
+- **Veteriner Hekim:** Ana Sayfa, Randevular, Çalışma Saatleri, Muayene Notları, Veteriner Hekimler
+- **Admin:** Ana Sayfa, Randevular, Veteriner Hekimler, Çalışma Saatleri, Klinikler, Hizmetler, Muayene Notları, Evcil Hayvanlarım
+
+### Giriş Durumuna Duyarlı Ana Sayfa (`Views/Home/Index.cshtml`)
+Ana sayfa hem oturum açmamış ziyaretçiler hem de giriş yapmış kullanıcılar için ortak bir iskelet üzerine kurulmuş, ancak yalnızca ilk kez gelen ziyaretçilere yönelik yönlendirme bloklarıyla zenginleştirilmiştir:
+
+- **Ortak Karşılama (Hero) Alanı:** Klinik tanıtım metni, *Hizmetlerimizi İncele*, *Veteriner Hekimler* ve *Kliniklerimiz* hızlı geçiş butonları ile `minikpatiler-logo.png` görselini içerir.
+- **Ziyaretçilere Özel Rehber Akışı (`!isAuthenticated`):** Oturum açmamış kullanıcılara uygulamanın kullanım mantığını anlatan 3 adımlı yatay akış (*1. Ücretsiz Üye Ol → 2. Evcil Hayvanını Kaydet → 3. Hekim & Saat Seçip Randevu Al*) ve hemen altında **"Başlamak için hesabınızı oluşturun"** çağrısıyla *Hemen Kayıt Ol* / *Giriş Yap* butonları yer alır. Giriş yapıldığında bu blok gizlenerek sade bir kullanım alanı sunulur.
+- **Ortak Özellik Kartları:** *Aşı & Muayene Takibi*, *Çakışmasız Randevu Planlama* ve *Akıllı Klinik Asistanı* başlıklarıyla sistemin temel yeteneklerini özetler.
+
+**Uygulama Ekran Görüntüleri:**
+
+* **Ana Sayfa (Ziyaretçi Görünümü):** `[Ana sayfa ekran görüntüsü buraya eklenecek]`
+* **Veteriner Hekimler / Klinikler / Hizmetler:** `[Hekim ve hizmet listeleme ekran görüntüsü buraya eklenecek]`
+* **Evcil Hayvanlarım ve Aşı Geçmişi:** `[Pet ve aşı ekran görüntüsü buraya eklenecek]`
+* **Randevu Oluşturma ve Onay/Red Paneli:** `[Randevu ve yetkili onay ekran görüntüsü buraya eklenecek]`
+
 
 ### EK ÖZELLİK: Minik Patiler Yapay Zeka Asistanı *(Geliştiren: Khadra Khoder)*
 * `Views/Shared/_AiAssistantPartial.cshtml` sohbet penceresi (`_Layout.cshtml` içine partial view olarak entegre) ve `AssistantController` (`Ask`) ucu eklendi.
