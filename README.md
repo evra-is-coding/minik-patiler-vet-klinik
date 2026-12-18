@@ -116,7 +116,6 @@ Her randevu (Appointment) bir evcil hayvan (Pet), bir hekim (Veterinarian) ve bi
 - Geçerli ve geçersiz senaryolar için uygun HTTP durum kodları (`200 OK`, `400 Bad Request`, `404 Not Found`) döndürüldü.
 
 ### 8. REST API: Evcil Hayvan Aşı Geçmişi *(Sorumlu: Evra)*
-### 8. REST API: Evcil Hayvan Aşı Geçmişi *(Sorumlu: Evra)*
 
 * `PetVaccinesApiController` (`GET /api/pets/{petId}/vaccines`) ucu geliştirildi; Entity nesneleri doğrudan dışarı açılmadan `PetVaccineHistoryResponseDto` ve `VaccineRecordItemDto` sınıflarıyla özet JSON yanıtı döndürüldü.
 * Veritabanı okumalarında performans için `.AsNoTracking()` kullanıldı ve aşı kayıtları bugünün tarihine göre iki ayrı listede sunuldu:
