@@ -61,8 +61,6 @@ Her randevu (Appointment) bir evcil hayvan (Pet), bir hekim (Veterinarian) ve bi
 - Uygulama iş mantığını düzenli tutmak amacıyla ortak `Service` arayüzleri ve sınıfları (`IPetManagementService`, `IAppointmentManagementService` / `AppointmentManagementService` vb.) ile katmanlı temel oluşturuldu.
 
 
-<img width="5927" height="5960" alt="Veterinary Clinic Management Model-2026-11-25-093321" src="https://github.com/user-attachments/assets/8f5ea8cf-abb9-4001-8b5e-738fb2fc68ba" />
-
 ### 2. Klinik ve Hizmet Yönetimi *(Sorumlu: Khadra)*
 - Klinik bilgilerinin, çalışma saatlerinin ve sunulan hizmetlerin (muayene, aşı, kısırlaştırma vb. süre ve ücret bilgileriyle birlikte) `Admin` panelinden eklenmesi, listelenmesi, güncellenmesi ve silinmesi (CRUD) sağlandı.
 - Hizmet süreleri ve ücretleri gibi alanlar istemci ve sunucu tarafı doğrulama kurallarıyla (client-side ve server-side validation) desteklendi.
